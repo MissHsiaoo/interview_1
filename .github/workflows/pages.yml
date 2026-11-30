@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - name: Check out website
         uses: actions/checkout@v6
@@ -47,7 +47,10 @@ jobs:
               "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
               --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length'); then
               if [[ "$artifact_count" -gt 0 ]]; then
-                echo "Pages artifact is ready."
+                # deploy-pages reads a different artifact service from this
+                # REST check. Allow its metadata to become visible there too.
+                echo "Pages artifact is uploaded; allowing metadata to propagate."
+                sleep 15
                 exit 0
               fi
             fi
@@ -59,4 +62,14 @@ jobs:
 
       - name: Deploy website
         id: deployment
-        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        uses: actions/deploy-pages@v5.0.1
+
+      - name: Wait before retrying artifact discovery
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+
+      - name: Retry website deployment
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5.0.1
