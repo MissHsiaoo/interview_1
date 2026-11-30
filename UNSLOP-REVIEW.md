@@ -1,0 +1,57 @@
+# CoWork UI refinement
+
+Based on [unslop](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. The workflow is adapted to the user's existing design constraints.
+
+## Direction
+
+- Product: Explain how personal memory supports a CoWork agent's task responses and emotional support, for an audience reviewing the author's engineering and research work.
+- Character: Precise, restrained, accountable.
+- World: White frosted work surfaces, documents and evidence-linked workflow nodes.
+- Moments: The actual conversation and its draft; original-color research figures in project windows.
+- Signature: Two source rails, application facts in blue and conversational memory in red, carried from evidence to output.
+
+## Audit before editing
+
+Mode: targeted polish. Preserve the established palette, layout, story, four independent nodes and interactive research presentations.
+
+- Hero, section header, node headers and project windows use repeated uppercase English labels with tracking; some are only 10 px.
+- Small labels and captions use many nearly identical greys; low-contrast 10–11 px metadata competes with body text.
+- Node controls measure 30 px high; other controls have unrelated sizes and corner radii.
+- Sibling surfaces use inconsistent padding, gaps, font weights and icon sizes.
+- Each node title has a heavy black icon tile; numbered badges imply a linear four-step execution even though response modes branch.
+- Input labels run inline at uneven positions instead of sharing a column.
+- Grid, grain, a red quote-corner tab and multiple inset highlights add decoration around an already detailed diagram.
+- Nested output, project-link and control borders have nearly equal emphasis.
+- The chat footer repeats the demo status and has an inviting placeholder despite being a read-only demonstration.
+- Figure-window labels and project captions are undersized; source figures must retain original colors.
+- The terminal stylesheet contains repeated definitions left over from prior design passes.
+
+## Constraints retained
+
+The user's explicit preferences take precedence over generic defaults: keep visible white glass and floating depth; preserve the central chat and four surrounding flow nodes; keep meaningful flow motion, two semantic source colors, the existing geometric brand, complete sample conversations, image zoom and card flips. Huawei remains qualitative without quantitative project results. Research media is not recolored. No generated hero illustration, new feature, or fabricated result is needed.
+
+The user asked to apply the skill and the visual direction was already specified; this pass proceeds within that authorization rather than introducing a new design approval stage.
+
+## Passes
+
+1. Spacing: align paddings, gaps and controls to a four-pixel rhythm; keep adequate room for full Chinese text.
+2. Color: consolidate primary, secondary and muted text; soften repeated borders while preserving glass depth and semantic source colors.
+3. Icons: keep the existing line-icon vocabulary, normalize sizes and strokes, and remove repeated black title tiles.
+4. Copy: replace decorative uppercase labels with useful sentence-case or Chinese descriptions; make read-only demo status explicit; retain user dialogue and research claims.
+5. Type: raise small text, use a compact size scale, remove excessive tracking and use regular/medium weights.
+6. Layout: keep the chat and four-node composition, align input labels, and remove misleading sequential badges.
+7. Details: unify button radii and hit areas; clarify selected perspective and chapter states; preserve visible keyboard focus.
+8. Visuals: remove background grid, artificial grain and the decorative quote tab; retain the product diagram, subtle frosted panels and original research imagery.
+9. Motion: keep explanatory routes and card flips; use a shared easing and named transitions; remove staggered message entrances and large lateral movement when hiding the memory layer.
+
+No image-generation prompt was used. The existing live product illustration and original paper figures carry the visual content.
+
+## Verification
+
+- Inspected the existing interface before editing, then compared the main page and a research window after the passes.
+- Checked layouts at 320, 390, 760, 761, 853, 1099, 1100, 1200 and 1440 px. Increased tablet track height for larger type and corrected a mobile relative-position offset discovered during visual review; all node tops, footer joins and text bounds now align.
+- Checked both conversation modes, card perspectives, project navigation, all twelve chapters and twenty-two images, figure zoom, Escape, and mobile project navigation.
+- Confirmed original-color image rendering and the absence of quantitative text in the Huawei project.
+- JavaScript syntax and whitespace checks passed. Browser inspection reported no runtime errors.
+
+The generic recommendations to remove glass, replace equal cards or limit the diagram to one color were intentionally adapted to the user's explicit requirements. The visual identity is refined, not replaced.
