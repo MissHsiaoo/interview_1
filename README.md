@@ -2,6 +2,8 @@
 
 CoWork 的交互式研究介绍页，使用原生 HTML、CSS 和 JavaScript。包含任务协作与情绪支持示例、记忆流程、研究项目弹窗及论文配图放大。
 
+用户视角聚焦完整对话；开发者视角在对话上方浮出跨会话记忆库，展示「对话 → 抽取 → 记忆库 → 召回 → 任务回复 / 个性化共情」。记忆条目可查看来源与适用范围，两种场景同步切换记忆示例和流动分支。外围四个模块仍可独立切换应用工程与模型研究视角。
+
 ## GitHub Pages
 
 本项目通过 `.github/workflows/pages.yml` 发布 `dist/`。在仓库的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，推送到 `main` 后会自动发布；也可以在 Actions 中手动运行 **Deploy GitHub Pages**。

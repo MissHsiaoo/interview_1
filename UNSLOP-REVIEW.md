@@ -90,3 +90,11 @@ Added explicit user and developer focus controls above the existing four-node pe
 Replaced the two opposing return elbows between the task node and conversation with two horizontal lanes at shared-height ports, separated by a constant gap. Connections track the actual transformed card bounds during the focus transition, including a final geometry refresh after a suspended animation frame.
 
 Verified real motion at an intermediate frame, both focus states, inactive-layer interaction, retained dialogue and card state, paper figure loading, parallel paths and attached ports, desktop one-screen bounds, mobile widths, and reduced motion. Browser checks and JavaScript checks passed.
+
+## Developer memory store
+
+The developer focus now exposes a compact current-conversation signal and a floating memory store over the blurred conversation. The store uses the existing white material, stacked edges and restrained depth. Records keep their application or conversational provenance, subject, scope and timing; clicking a record opens the existing evidence explanation. The user focus hides the developer overlay visually and from assistive technology and makes it inert.
+
+Replaced the extraction-to-retrieval bypass with explicit extraction-to-store and store-to-retrieval lanes. The current dialogue feeds extraction; retrieval branches into task response or personalized empathy. The old response-to-conversation return connectors are removed. Scene controls on the developer layer synchronize the original conversation, memory examples and active flow branch without changing independent card perspectives. The diagram and particle sequence follow the same graph at every breakpoint.
+
+Verified the reveal at an intermediate animation frame, hidden/inert behavior, graph edges and endpoint attachment, record evidence, both scenarios, independent/global card switching, a research dialog and original figure loading. Checked desktop one-screen bounds at 1470 × 800, 1470 × 956, 1366 × 700 and 1000 × 680, plus tablet and phone layouts down to 320 px. Reduced-motion behavior, JavaScript syntax and whitespace checks pass; the browser reported no runtime errors.
