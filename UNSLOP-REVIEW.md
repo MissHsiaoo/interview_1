@@ -82,3 +82,11 @@ The user clarified the purpose: the central conversation is permanently the user
 - Desktop presentation uses a compact canvas fitted to the available viewport, with a fullscreen control. The original complete conversations and research images remain intact; research dialogs render outside the fitted canvas at normal reading size. Small screens retain a reading layout.
 
 Verification: tested both complete conversations and both card perspectives at eleven viewport sizes, including 1470 × 800 and 1470 × 864 for the user's primary screen. Desktop document bounds stay within the viewport; card content remains visible. Checked independent and global switching, mixed state, unchanged conversation content and geometry, focus transfer, Escape, fullscreen, evidence dialogs, all research chapters and original figure loading. Fixed the smallest phone layout to prevent research text overlapping its project link. JavaScript and diff checks pass with no browser runtime errors.
+
+## User / developer focus motion
+
+Added explicit user and developer focus controls above the existing four-node perspective controls. The selected layer lifts with a restrained transform and shadow; the other layer blurs, recedes, and becomes inert. The dialogue and engineering/research selections persist. Flow particles pause while the user surface is in focus, and reduced-motion preferences skip animated transitions. Research overlays remain unscaled.
+
+Replaced the two opposing return elbows between the task node and conversation with two horizontal lanes at shared-height ports, separated by a constant gap. Connections track the actual transformed card bounds during the focus transition, including a final geometry refresh after a suspended animation frame.
+
+Verified real motion at an intermediate frame, both focus states, inactive-layer interaction, retained dialogue and card state, paper figure loading, parallel paths and attached ports, desktop one-screen bounds, mobile widths, and reduced motion. Browser checks and JavaScript checks passed.

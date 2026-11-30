@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="./refinements.css">
   <link rel="stylesheet" href="./research-figures.css">
   <link rel="stylesheet" href="./composition.css?v=20261130-design">
-  <link rel="stylesheet" href="./presentation.css?v=20261130-feedback">
-  <script src="./content.js?v=20261130-feedback" defer></script><script src="./projects.js?v=20261130-feedback" defer></script><script src="./app.js?v=20261130-feedback" defer></script><script src="./presentation.js?v=20261130-feedback" defer></script>
+  <link rel="stylesheet" href="./presentation.css?v=20261130-focus">
+  <script src="./content.js?v=20261130-focus" defer></script><script src="./projects.js?v=20261130-focus" defer></script><script src="./app.js?v=20261130-focus" defer></script><script src="./presentation.js?v=20261130-focus" defer></script>
 </head>
 <body class="lens-page">
   <div class="presentation-viewport"><div class="presentation-canvas">
@@ -21,8 +21,9 @@
     <div class="toolbar"><button class="icon-button" id="fullscreen-toggle" aria-label="全屏演示" title="全屏演示" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button><button class="icon-button" id="motion-toggle" aria-label="暂停信息流动画" title="暂停信息流"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg></button></div>
   </header>
   <main class="shell">
-    <section class="workflow-board" aria-label="CoWork 记忆工作流的双视角对照">
+    <section class="workflow-board" data-focus="user" aria-label="CoWork 记忆工作流的双视角对照">
     <div class="perspective-toolbar">
+      <div class="focus-controls" role="group" aria-label="切换演示焦点"><button data-focus-view="user" aria-pressed="true" aria-controls="conversation"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6" r="3"/><path d="M4 17v-2a6 6 0 0 1 12 0v2"/></svg>用户视角</button><button data-focus-view="developer" aria-pressed="false" aria-controls="sources extract retrieve task empathy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 5-4 5 4 5m8-10 4 5-4 5m-3-12-2 14"/></svg>开发者视角</button></div>
       <div class="global-perspectives" role="group" aria-label="统一切换四个模块的视角"><button data-all-mode="industry" aria-pressed="true"><span>应用工程</span><small>接入与编排</small></button><button data-all-mode="academic" aria-pressed="false"><span>模型研究与训练</span><small>能力、方法与优化</small></button></div>
     </div>
     <div class="stage" id="stage">

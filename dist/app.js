@@ -4,7 +4,7 @@ const $$=(selector,scope=document)=>[...scope.querySelectorAll(selector)];
 const {cards,scenarios,projects,flows,lenses}=window.COWORK;
 const stage=$('#stage'), detailDialog=$('#detail-dialog'), projectDialog=$('#project-dialog'), figureDialog=$('#figure-dialog');
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const state={scenario:'work',revealed:true,playing:!motion.matches,elapsed:0,lastTime:null,project:null,chapter:0};
+const state={scenario:'work',focus:'user',wireTransitionUntil:0,revealed:true,playing:!motion.matches,elapsed:0,lastTime:null,project:null,chapter:0};
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const moduleIcons={extract:'M5 4h10M5 9h7M5 14h4m4-1 3 3 5-6',retrieve:'M14 14l6 6M16 9a7 7 0 1 1-14 0 7 7 0 0 1 14 0',task:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5',empathy:'M4 4h16v12H9l-5 4zM8 9h8M8 12h5'};
 const projectButton=card=>`<button class="project-link" data-project="${card.project}"><b>${escapeHTML(card.projectName)}</b><span>方法与评测</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button>`;
@@ -41,7 +41,21 @@ function switchCard(id,requested){
  if(focusWouldHide)$(`.card-controls [data-card-mode="${selected}"]`,el).focus({preventScroll:true});
  syncPerspective();
 }
-$$('[data-all-mode]').forEach(button=>button.addEventListener('click',()=>{cards.forEach(card=>switchCard(card.id,button.dataset.allMode));restart();}));
+function setFocusView(view){
+ if(!['user','developer'].includes(view))return;
+ state.focus=view;
+ const developer=view==='developer',conversation=$('#conversation');
+ const losingFocus=developer?conversation.contains(document.activeElement):$$('.engineering').some(el=>el.contains(document.activeElement));
+ if(losingFocus)$(`[data-focus-view="${view}"]`).focus({preventScroll:true});
+ $('.workflow-board').dataset.focus=view;
+ conversation.inert=developer;
+ $$('.engineering').forEach(el=>{el.inert=!developer;});
+ $$('[data-focus-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.focusView===view)));
+ state.wireTransitionUntil=motion.matches?0:performance.now()+600;
+ state.lastTime=null;highlight(null);requestAnimationFrame(rebuildWires);
+}
+$$('[data-focus-view]').forEach(button=>button.addEventListener('click',()=>setFocusView(button.dataset.focusView)));
+$$('[data-all-mode]').forEach(button=>button.addEventListener('click',()=>{setFocusView('developer');cards.forEach(card=>switchCard(card.id,button.dataset.allMode));restart();}));
 function renderScenario(){
  const scene=scenarios[state.scenario];$('#chat-subtitle').textContent=scene.subtitle;
  $('#chat-body').innerHTML=scene.messages.map(([role,text,evidence,detail],i)=>{let copy=escapeHTML(text);if(evidence)copy=copy.replace(escapeHTML(evidence),`<a href="#${detail}" class="evidence" data-detail="${detail}" aria-haspopup="dialog">${escapeHTML(evidence)}</a>`);return `<div class="message-row ${role}"><div class="message-author"><span class="message-avatar" aria-hidden="true">${role==='user'?'<svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3"/><path d="M4 17v-2a6 6 0 0 1 12 0v2"/></svg>':'<svg viewBox="0 0 20 20"><path d="m4 6 6-3 6 3v8l-6 3-6-3zM4 6l6 3 6-3M10 9v8"/></svg>'}</span><span>${role==='user'?'你':'CoWork'}</span></div><div class="message ${role}" aria-label="${role==='user'?'用户':'CoWork'}，第 ${i+1} 条消息">${copy}</div></div>`;}).join('');
@@ -129,8 +143,12 @@ function rebuildWires(){
    for(const [type,offset,rail]of [['blue',gap*.3,e.y-20],['rose',gap*.65,e.y-8]]){const shift=type==='blue'?-6:6;add('extract','retrieve',type,[[e.right,extractOutput+shift],[e.right+offset,extractOutput+shift],[e.right+offset,rail],[r.x-offset,rail],[r.x-offset,retrieveInput+shift],[r.x,retrieveInput+shift]],[1,3.5]);}
    for(const [type,offset]of [['blue',34],['rose',22]])add('retrieve','task',type,[[r.right-offset,r.bottom],[t.right-offset,t.y]],[4,4.8],'work');
    add('retrieve','empathy','rose',[[r.right,r.y+112],[rect.width+12,r.y+112],[rect.width+12,rect.height+22],[p.cx,rect.height+22],[p.cx,p.bottom]],[4,7],'support');
-   for(const [type,shift]of [['blue',-6],['rose',6]]){const rail=(t.x+c.right)/2+shift;add('task','conversation',type,[[t.x,taskOutput+shift],[rail,taskOutput+shift],[rail,chatResult+shift],[c.right,chatResult+shift]],[5.3,6.1],'work');}
-   const empathyRail=(p.right+c.x)/2;add('empathy','conversation','rose',[[p.right,empathyOutput],[empathyRail,empathyOutput],[empathyRail,chatReply],[c.x,chatReply]],[7.4,8.2],'support');
+   // Shared-height ports keep the two return lanes parallel, including while
+   // focus transforms lift the cards. No opposing elbows in the narrow gutter.
+   const sharedY=(node,target)=>Math.max(Math.max(node.y,c.y)+24,Math.min(target,Math.min(node.bottom,c.bottom)-24));
+   const replyPort=sharedY(t,chatReply);
+   for(const [type,shift]of [['blue',-8],['rose',8]])add('task','conversation',type,[[t.x,replyPort+shift],[c.right,replyPort+shift]],[5.3,6.1],'work');
+   const supportPort=sharedY(p,chatReply);add('empathy','conversation','rose',[[p.right,supportPort],[c.x,supportPort]],[7.4,8.2],'support');
  }else if(window.innerWidth>760){
    add('app','extract','blue',[[a.cx,a.bottom],[a.cx,e.y]],[.1,.7]);add('text','extract','rose',[[s.cx,s.bottom],[s.cx,e.y]],[.1,.9]);
    for(const [type,shift]of [['blue',-5],['rose',5]]){const rail=(e.right+r.x)/2+shift;add('extract','retrieve',type,[[e.right,extractOutput+shift],[rail,extractOutput+shift],[rail,retrieveInput+shift],[r.x,retrieveInput+shift]],[1.3,2.5]);}
@@ -154,9 +172,9 @@ function rebuildWires(){
  $('#routes').append(group);const particle=svgNode('g',{opacity:0});particle.append(svgNode('circle',{r:6,fill:color,class:'particle-glow'}),svgNode('circle',{r:2.8,fill:color,stroke:'#fff','stroke-width':1}));$('#particles').append(particle);return{...def,path,group,particle,length:path.getTotalLength(),active};});paintParticles();
 }
 function highlight(id){for(const wire of wires)wire.group.classList.toggle('is-active',!!id&&(wire.source===id||wire.target===id));}
-function paintParticles(){const time=(state.elapsed/1000)%10;for(const wire of wires){const[start,end]=wire.time,active=wire.active&&state.revealed&&time>=start&&time<=end;if(!active){wire.particle.setAttribute('opacity','0');continue;}const progress=(time-start)/(end-start),point=wire.path.getPointAtLength(progress*wire.length);wire.particle.setAttribute('transform',`translate(${point.x},${point.y})`);wire.particle.setAttribute('opacity',String(Math.min(1,progress*10,(1-progress)*10)));}}
-function animate(time){if(state.lastTime!==null&&state.playing&&state.revealed&&!document.hidden&&!detailDialog.open&&!projectDialog.open)state.elapsed+=Math.min(time-state.lastTime,100);state.lastTime=time;paintParticles();requestAnimationFrame(animate);}
+function paintParticles(){const time=(state.elapsed/1000)%10;for(const wire of wires){const[start,end]=wire.time,active=state.focus==='developer'&&wire.active&&state.revealed&&time>=start&&time<=end;if(!active){wire.particle.setAttribute('opacity','0');continue;}const progress=(time-start)/(end-start),point=wire.path.getPointAtLength(progress*wire.length);wire.particle.setAttribute('transform',`translate(${point.x},${point.y})`);wire.particle.setAttribute('opacity',String(Math.min(1,progress*10,(1-progress)*10)));}}
+function animate(time){if(state.wireTransitionUntil){rebuildWires();if(time>=state.wireTransitionUntil)state.wireTransitionUntil=0;}if(state.lastTime!==null&&state.playing&&state.focus==='developer'&&state.revealed&&!document.hidden&&!detailDialog.open&&!projectDialog.open)state.elapsed+=Math.min(time-state.lastTime,100);state.lastTime=time;paintParticles();requestAnimationFrame(animate);}
 let resizeFrame;const resize=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(rebuildWires);};
 if(window.ResizeObserver){const observer=new ResizeObserver(resize);observer.observe(stage);observer.observe($('#conversation'));}
 window.addEventListener('resize',resize);motion.addEventListener('change',e=>setMotion(!e.matches));
-syncPerspective();renderScenario();setMotion(state.playing);requestAnimationFrame(animate);
+syncPerspective();renderScenario();setMotion(state.playing);setFocusView('user');requestAnimationFrame(animate);

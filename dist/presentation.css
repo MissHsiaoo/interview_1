@@ -123,3 +123,30 @@
 
 /* Use the full paper or project title once, as the dialog heading. */
 .lens-page .project-header h2 { font-size:clamp(24px,2.2vw,32px); line-height:1.3; letter-spacing:-.4px; overflow-wrap:anywhere; }
+
+/* Shift visual attention between the user surface and the developer layer. */
+.lens-page .perspective-toolbar { justify-content:space-between; }
+.focus-controls { display:flex; align-items:center; gap:4px; padding:4px; border:1px solid #dedede; border-radius:9px; background:#ffffffa3; }
+.focus-controls button { display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid transparent; border-radius:6px; padding:7px 14px; font-size:13px; line-height:20px; background:transparent; color:#777; }
+.focus-controls button svg { width:15px; height:15px; flex:none; }
+.focus-controls button[aria-pressed=true] { color:#222; background:#fff; border-color:#d6d6d6; box-shadow:0 2px 6px #0000000c; font-weight:500; }
+.focus-controls button:hover { color:#222; background:#ffffffc9; }
+.lens-page .conversation,.lens-page .memory-card { transform-origin:center; transition:transform .5s var(--ease),filter .45s var(--ease),opacity .45s var(--ease),box-shadow .5s var(--ease); }
+.lens-page .source-pair,.lens-page .legend,.lens-page .flow-middle { transition:filter .45s var(--ease),opacity .45s var(--ease); }
+.lens-page .wiring { transition:opacity .45s var(--ease),filter .45s var(--ease); }
+.lens-page .global-perspectives { transition:opacity .35s var(--ease); }
+.lens-page [data-focus=user] .conversation { z-index:5; transform:translateY(-5px) scale(1.025); filter:blur(0); opacity:1; box-shadow:0 0 0 1px #cecece66,0 8px 20px -8px #2222,0 30px 60px -24px #2225; }
+.lens-page [data-focus=user] .memory-card { z-index:1; transform:translateY(5px) scale(.985); filter:blur(3px); opacity:.35; pointer-events:none; box-shadow:0 2px 12px #00000004; }
+.lens-page [data-focus=user] .source-pair,.lens-page [data-focus=user] .legend,.lens-page [data-focus=user] .flow-middle { filter:blur(2px); opacity:.3; pointer-events:none; }
+.lens-page [data-focus=user] .wiring { opacity:.1; filter:blur(1px); }
+.lens-page [data-focus=user] .global-perspectives { opacity:.48; }
+.lens-page [data-focus=user] .global-perspectives:hover,.lens-page [data-focus=user] .global-perspectives:focus-within { opacity:1; }
+.lens-page [data-focus=developer] .memory-card { z-index:3; transform:translateY(-4px) scale(1.008); filter:blur(0); opacity:1; box-shadow:0 0 0 1px #ffffffb3,0 6px 14px -6px #2222,0 22px 36px -24px #2225; }
+.lens-page [data-focus=developer] .conversation { z-index:1; transform:translateY(4px) scale(.985); filter:blur(2.5px); opacity:.42; pointer-events:none; box-shadow:0 4px 12px #00000008; }
+.lens-page [data-focus=developer] .source-pair,.lens-page [data-focus=developer] .legend,.lens-page [data-focus=developer] .flow-middle { filter:blur(0); opacity:1; }
+.lens-page [data-focus=developer] .wiring { opacity:1; filter:blur(0); }
+@media (max-width:760px) {
+ .focus-controls { width:100%; margin-bottom:8px; }.focus-controls button { flex:1; padding:6px 8px; font-size:12px; }
+ .lens-page [data-focus=user] .conversation { transform:translateY(-3px) scale(1.01); }
+ .lens-page [data-focus=developer] .memory-card { transform:translateY(-3px) scale(1.005); }
+}

@@ -23,7 +23,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 - `dist/composition.css`：白色材质与研究弹窗样式
 - `dist/presentation.css`：一屏布局、双视角卡片与响应式样式
 - `dist/presentation.js`：桌面窗口适配和全屏演示
-- `dist/app.js`：对话切换、四卡统一／独立翻面、弹窗、信息流与键盘交互
+- `dist/app.js`：用户／开发者聚焦、对话切换、四卡统一／独立翻面、弹窗、信息流与键盘交互
 - `FIGURE-SOURCES.md`：论文与配图出处
 - `UNSLOP-REVIEW.md`：视觉精修记录与 Unslop 来源说明
 
