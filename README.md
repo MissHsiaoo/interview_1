@@ -18,10 +18,12 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 ## 更新内容
 
-- `dist/content.js`：对话、记忆节点与两种视角
+- `dist/content.js`：完整对话、记忆节点与工程／模型研究两种视角
 - `dist/projects.js`：研究项目内容与配图
-- `dist/composition.css`：最终视觉样式
-- `dist/app.js`：对话切换、翻面、弹窗、信息流与键盘交互
+- `dist/composition.css`：白色材质与研究弹窗样式
+- `dist/presentation.css`：一屏布局、双视角卡片与响应式样式
+- `dist/presentation.js`：桌面窗口适配和全屏演示
+- `dist/app.js`：对话切换、四卡统一／独立翻面、弹窗、信息流与键盘交互
 - `FIGURE-SOURCES.md`：论文与配图出处
 - `UNSLOP-REVIEW.md`：视觉精修记录与 Unslop 来源说明
 

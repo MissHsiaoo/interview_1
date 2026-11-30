@@ -71,3 +71,14 @@ The user authorized a visual redesign after the earlier polish. The established 
 The redesign uses a stronger display heading, a compact scenario document, one shared workflow surface, larger node titles, reduced internal borders, structured memory lists, a tighter conversation layout with adjacent avatars, and clearer routing lanes. Card flips, keyboard controls, original-color research figures and image zoom are retained. Responsive layouts keep the full content at readable sizes.
 
 Verified the redesigned page at desktop, tablet and phone widths, including 320 px. Checked both conversations, front/back node states, all project chapters and figures, image zoom, Escape, and the conversation-only view. Sources wrap fully; body and card content remain within their bounds.
+
+## Perspective-led presentation
+
+The user clarified the purpose: the central conversation is permanently the user perspective. Each of the four surrounding modules compares application engineering (without changing model weights) with model research and training. This supersedes the older neutral overview plus small inspection controls.
+
+- Shared node titles, geometry and flow paths stay fixed while their content flips. Both views have explicit selected states; a global selector changes all four, and local controls allow mixed comparisons.
+- Engineering faces show the execution contract and a concrete unanswered capability question. Clicking that question flips to the research face. Research faces state the gap, the method or training intervention, and its consequence for the unchanged example dialogue.
+- AlpsBench is presented as extraction data and evaluation; RootMem / IMLogic as retrieval methods and evaluation; Xiaoyi as memory-use post-training; PereGRM as personalized empathy reward modeling. The page does not imply that every research method changes base-model weights.
+- Desktop presentation uses a compact canvas fitted to the available viewport, with a fullscreen control. The original complete conversations and research images remain intact; research dialogs render outside the fitted canvas at normal reading size. Small screens retain a reading layout.
+
+Verification: tested both complete conversations and both card perspectives at eleven viewport sizes, including 1470 × 800 and 1470 × 864 for the user's primary screen. Desktop document bounds stay within the viewport; card content remains visible. Checked independent and global switching, mixed state, unchanged conversation content and geometry, focus transfer, Escape, fullscreen, evidence dialogs, all research chapters and original figure loading. Fixed the smallest phone layout to prevent research text overlapping its project link. JavaScript and diff checks pass with no browser runtime errors.

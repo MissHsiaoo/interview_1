@@ -1,33 +1,47 @@
 'use strict';
 const $=(selector,scope=document)=>scope.querySelector(selector);
 const $$=(selector,scope=document)=>[...scope.querySelectorAll(selector)];
-const {cards,scenarios,projects,flows}=window.COWORK;
+const {cards,scenarios,projects,flows,lenses}=window.COWORK;
 const stage=$('#stage'), detailDialog=$('#detail-dialog'), projectDialog=$('#project-dialog'), figureDialog=$('#figure-dialog');
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const state={scenario:'work',revealed:true,playing:!motion.matches,elapsed:0,lastTime:null,project:null,chapter:0};
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const moduleIcons={extract:'M5 4h10M5 9h7M5 14h4m4-1 3 3 5-6',retrieve:'M14 14l6 6M16 9a7 7 0 1 1-14 0 7 7 0 0 1 14 0',task:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5',empathy:'M4 4h16v12H9l-5 4zM8 9h8M8 12h5'};
-const projectButton=card=>`<button class="project-link" data-project="${card.project}"><b>${escapeHTML(card.projectName)}</b><span>查看项目</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button>`;
+const projectButton=card=>`<button class="project-link" data-project="${card.project}"><b>${escapeHTML(card.projectName)}</b><span>方法与评测</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button>`;
+function engineeringMarkup(id){
+ const lens=lenses[id],steps=`<ol class="execution-steps">${lens.steps.map(s=>`<li>${escapeHTML(s)}</li>`).join('')}</ol>`;
+ const outputs={
+  extract:`<div class="engineering-output"><span class="lens-label">结构化候选记忆集</span><ul class="memory-candidates">${flows.extract.memories.map(s=>`<li>${escapeHTML(s)}</li>`).join('')}<li class="memory-more">更多候选 …</li></ul><small>应用信息 + 对话日志；保留来源、时效与适用范围。</small></div>`,
+  retrieve:`<div class="engineering-output"><div class="bank-line"><span class="lens-label">跨会话历史记忆库</span><button class="archived-evidence" data-detail="history">查看一段历史 ↗</button></div><p class="bank-categories">工作经历 · 协作偏好 · 任务约束 · 情绪反馈 …</p><div class="context-package"><span>当前问题</span><i>+</i><span>召回记忆</span><i>+</i><span>工具证据</span><b>→ 模型上下文</b></div><small>RAG memory system：检索结果带来源，参与回复。</small></div>`,
+  task:`<div class="engineering-output"><span class="lens-label">Harness：交付回复，也处理失败</span><div class="runtime-contract"><span>工具 Schema</span><span>超时重试</span><span>模型降级</span><span>Checkpoint 恢复</span></div><small>已保存状态可恢复；对外操作等待确认。</small></div>`,
+  empathy:`<div class="engineering-output"><span class="lens-label">用现有模型组织情绪回应</span><p class="engineering-description">把历史经历、当前表达和语气要求放进提示词，由基模生成支持性回答。</p><small>遵循当前指令；回应效果依赖模型已有能力。</small></div>`
+ };
+ return steps+outputs[id]+`<button class="capability-bridge" data-card-mode="academic" data-card="${id}"><span>${escapeHTML(lens.bridge)}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>`;
+}
 for(const card of cards){
- const article=document.createElement('article');article.id=card.id;article.className='memory-card engineering';article.setAttribute('aria-labelledby',`${card.id}-title`);
- const flow=flows[card.id];
- const inputs=flow.input.map(([type,label,text])=>`<div class="node-signal ${type}"><strong>${escapeHTML(label)}</strong><small>${escapeHTML(text)}</small></div>`).join('');
- const bank=flow.bank?`<div class="node-signal rose memory-bank"><strong>跨会话历史记忆库</strong><small>跨项目、跨时间积累</small><div class="bank-categories">${flow.bank.map((t,i)=>`<span>${escapeHTML(t)}${i===flow.bank.length-1?'…':''}</span>`).join('')}</div><button class="archived-evidence" data-detail="history"><span>历史对话片段</span>上次把粗估说成了承诺<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M6 6h8v8"/></svg></button></div>`:'';
- const memories=flow.memories?`<span class="example-label">本段交互的候选条目</span><ul class="memory-candidates">${flow.memories.map(t=>`<li>${escapeHTML(t)}</li>`).join('')}<li class="memory-more">更多候选 …</li></ul>`:'';
- const context=flow.context?`<div class="context-package" aria-label="共同输入模型的上下文">${flow.context.map(t=>`<span>${escapeHTML(t)}</span>`).join('<i aria-hidden="true">+</i>')}</div>`:'';
- const example=flow.example?`<p class="output-example"><span>本例</span>${escapeHTML(flow.example)}</p>`:'';
- article.innerHTML=`<div class="card-rotor"><div class="card-face card-front"><div class="card-top"><span class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${moduleIcons[card.id]}"/></svg></span><div class="node-heading"><span>${flow.kind}</span><h2 id="${card.id}-title">${card.title}</h2></div></div><dl class="node-pipeline"><div class="node-input"><dt>输入</dt><dd>${inputs}${bank}</dd></div><div class="node-operation"><dt>处理</dt><dd>${escapeHTML(flow.operation)}</dd></div><div class="node-output"><dt>输出</dt><dd><strong>${escapeHTML(flow.output)}</strong>${memories}${context}${example}<small>${escapeHTML(flow.note)}</small></dd></div></dl>${projectButton(card)}</div><div class="card-face card-back" id="${card.id}-back" aria-hidden="true" inert><div class="card-back-content"></div>${projectButton(card)}</div></div><button class="card-overview" data-card-overview="${card.id}" hidden>流程</button><div class="card-controls" role="group" aria-label="${card.title}的两种视角"><span class="node-inspect-label">视角</span><button data-card-mode="industry" data-card="${card.id}" aria-controls="${card.id}-back" aria-pressed="false">工业实践</button><button data-card-mode="academic" data-card="${card.id}" aria-controls="${card.id}-back" aria-pressed="false">${card.academic.label||'学术研究'}</button></div>`;
+ const lens=lenses[card.id],article=document.createElement('article');
+ article.id=card.id;article.className='memory-card engineering';article.dataset.perspective='industry';article.setAttribute('aria-labelledby',`${card.id}-title`);
+ article.innerHTML=`<header class="card-top"><span class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${moduleIcons[card.id]}"/></svg></span><div class="node-heading"><h2 id="${card.id}-title">${card.title}</h2><span>${flows[card.id].kind}</span></div></header><div class="card-controls" role="group" aria-label="${card.title}的视角"><button data-card-mode="industry" data-card="${card.id}" aria-controls="${card.id}-front" aria-pressed="true">应用工程</button><button data-card-mode="academic" data-card="${card.id}" aria-controls="${card.id}-back" aria-pressed="false">模型研究与训练</button></div><div class="card-rotor"><div class="card-face card-front" id="${card.id}-front" aria-label="${card.title}：应用工程">${engineeringMarkup(card.id)}</div><div class="card-face card-back" id="${card.id}-back" aria-label="${card.title}：模型研究与训练" aria-hidden="true" inert><div class="research-summary"><span class="lens-label research-category">${escapeHTML(lens.category)}</span><h3>${escapeHTML(lens.question)}</h3><p class="research-method">${escapeHTML(lens.method)}</p><p class="research-example">${escapeHTML(lens.example)}</p><p class="research-criterion">${escapeHTML(lens.criterion)}</p></div>${projectButton(card)}</div></div>`;
  stage.append(article);
 }
-function switchCard(id,requested){
- const card=cards.find(item=>item.id===id),el=$('#'+id);if(!card||!['industry','academic',null].includes(requested))return;
- const previous=el.dataset.perspective,selected=previous===requested?null:requested;
- const front=$('.card-front',el),back=$('.card-back',el);
- if(selected){const data=card[selected];$('.card-back-content',el).innerHTML=`<p class="perspective-label">${selected==='industry'?'工业实践':data.label||'学术研究'}</p><h3 class="perspective-heading">${data.title}</h3><p class="perspective-case">${card.question}</p><div class="perspective-body">${data.paragraphs.map(p=>`<p>${p}</p>`).join('')}</div>`;$('.card-back-content',el).scrollTop=0;el.dataset.perspective=selected;}else delete el.dataset.perspective;
- el.classList.toggle('is-flipped',!!selected);front.inert=!!selected;front.setAttribute('aria-hidden',String(!!selected));back.inert=!selected;back.setAttribute('aria-hidden',String(!selected));
- const overview=$('.card-overview',el);if(!selected&&document.activeElement===overview)$(`[data-card-mode="${previous||'industry'}"]`,el).focus();overview.hidden=!selected;
- $$('[data-card-mode]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cardMode===selected)));
+function syncPerspective(){
+ const values=$$('.memory-card').map(el=>el.dataset.perspective),all=values.every(v=>v===values[0])?values[0]:'mixed';
+ stage.dataset.perspective=all;
+ $$('[data-all-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.allMode===all)));
+ $('#perspective-summary').textContent=all==='industry'?'应用工程：不改模型权重，组织调用与可靠执行。':all==='academic'?'模型研究与训练：定位能力缺口，构造评测、方法与训练信号。':'正在对照不同视角；也可以统一切换四个模块。';
 }
+function switchCard(id,requested){
+ const el=$('#'+id);if(!el)return;
+ const selected=requested==='academic'?'academic':'industry',flipped=selected==='academic';
+ el.dataset.perspective=selected;el.classList.toggle('is-flipped',flipped);
+ const front=$('.card-front',el),back=$('.card-back',el);
+ const focusWouldHide=(flipped?front:back).contains(document.activeElement);
+ front.inert=flipped;front.setAttribute('aria-hidden',String(flipped));back.inert=!flipped;back.setAttribute('aria-hidden',String(!flipped));
+ $$('.card-controls [data-card-mode]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cardMode===selected)));
+ if(focusWouldHide)$(`.card-controls [data-card-mode="${selected}"]`,el).focus({preventScroll:true});
+ syncPerspective();
+}
+$$('[data-all-mode]').forEach(button=>button.addEventListener('click',()=>{cards.forEach(card=>switchCard(card.id,button.dataset.allMode));restart();}));
 function renderScenario(){
  const scene=scenarios[state.scenario];$('#chat-subtitle').textContent=scene.subtitle;
  $('#chat-body').innerHTML=scene.messages.map(([role,text,evidence,detail],i)=>{let copy=escapeHTML(text);if(evidence)copy=copy.replace(escapeHTML(evidence),`<a href="#${detail}" class="evidence" data-detail="${detail}" aria-haspopup="dialog">${escapeHTML(evidence)}</a>`);return `<div class="message-row ${role}"><div class="message-author"><span class="message-avatar" aria-hidden="true">${role==='user'?'<svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3"/><path d="M4 17v-2a6 6 0 0 1 12 0v2"/></svg>':'<svg viewBox="0 0 20 20"><path d="m4 6 6-3 6 3v8l-6 3-6-3zM4 6l6 3 6-3M10 9v8"/></svg>'}</span><span>${role==='user'?'你':'CoWork'}</span></div><div class="message ${role}" aria-label="${role==='user'?'用户':'CoWork'}，第 ${i+1} 条消息">${copy}</div></div>`;}).join('');
@@ -42,7 +56,6 @@ function restart(){state.elapsed=0;state.lastTime=null;}
 function setMotion(playing){state.playing=playing;state.lastTime=null;const text=playing?'暂停信息流动画':'播放信息流动画';$('#motion-toggle').setAttribute('aria-label',text);$('#motion-toggle').title=text;$('#motion-toggle').innerHTML=playing?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"/></svg>';}
 $('#motion-toggle').addEventListener('click',()=>setMotion(!state.playing));
 $('#replay').addEventListener('click',()=>{restart();setMotion(true);toast('从两类来源开始，重播信息流');});
-$('#layer-toggle').addEventListener('click',()=>{state.revealed=!state.revealed;stage.classList.toggle('surface-only',!state.revealed);$('#layer-toggle').textContent=state.revealed?'只看对话':'显示记忆层';$('#layer-toggle').setAttribute('aria-expanded',String(state.revealed));$$('.engineering').forEach(el=>{el.inert=!state.revealed;el.setAttribute('aria-hidden',String(!state.revealed));});restart();requestAnimationFrame(rebuildWires);});
 $$('[data-scenario]').forEach(b=>b.addEventListener('click',()=>{state.scenario=b.dataset.scenario;renderScenario();}));
 $('.scenario-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();state.scenario=e.key==='Home'?'work':e.key==='End'?'support':state.scenario==='work'?'support':'work';renderScenario();$('#tab-'+state.scenario).focus();});
 const detailHeader=(label,title,lead)=>`<p class="detail-eyebrow">${label}</p><h2 class="detail-title" id="detail-title">${title}</h2><p class="detail-lead">${lead}</p>`;
@@ -86,7 +99,6 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button, a[data-detail]');if(!b)return;
  if(b.matches('a[data-detail]'))e.preventDefault();
  if(b.dataset.cardMode)switchCard(b.dataset.card,b.dataset.cardMode);
- if(b.dataset.cardOverview)switchCard(b.dataset.cardOverview,null);
  if(b.dataset.detail)openDetail(b.dataset.detail);
  if(b.dataset.project)openProject(b.dataset.project);
  if(b.dataset.figure)openFigure(b);
@@ -95,7 +107,7 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-chapter-step')){const next=state.chapter+Number(b.dataset.chapterStep);renderChapter(next);$('#project-tab-'+state.chapter).focus({preventScroll:true});}
  if(b.dataset.empathyChoice){const listen=b.dataset.empathyChoice==='listen';$$('[data-empathy-choice]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#empathy-example').innerHTML=listen?`<span class="small-label">用户：“别再给我列待办了。”</span><blockquote>“好，稿子先放着。你想从哪儿聊都行，我听着。”</blockquote><p>评价重点：接住经历，尊重明确边界，不继续推任务。</p>`:`<span class="small-label">用户：“别光安慰我，陪我演练一次被追问吧。”</span><blockquote>“好，我来当负责人。先问一句：这个三周，是承诺还是估算？你按自己的方式答。”</blockquote><p>评价重点：按当前意愿进入陪练，针对已知压力源提供具体帮助。</p>`;}
 });
-$$('.memory-card').forEach(el=>{el.addEventListener('keydown',e=>{if(e.key==='Escape'&&el.dataset.perspective){e.preventDefault();switchCard(el.id,null);}});el.addEventListener('focusin',()=>highlight(el.id));el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget))highlight(null);});el.addEventListener('pointerenter',()=>highlight(el.id));el.addEventListener('pointerleave',()=>highlight(null));});
+$$('.memory-card').forEach(el=>{el.addEventListener('keydown',e=>{if(e.key==='Escape'&&el.dataset.perspective==='academic'){e.preventDefault();switchCard(el.id,'industry');}});el.addEventListener('focusin',()=>highlight(el.id));el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget))highlight(null);});el.addEventListener('pointerenter',()=>highlight(el.id));el.addEventListener('pointerleave',()=>highlight(null));});
 for(const d of [detailDialog,projectDialog,figureDialog]){d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});d.addEventListener('close',()=>{state.lastTime=null;});}
 const SVG_NS='http://www.w3.org/2000/svg';
 function svgNode(tag,attrs){const n=document.createElementNS(SVG_NS,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);return n;}
@@ -109,12 +121,12 @@ function rebuildWires(){
  const box=id=>{const r=$('#'+id).getBoundingClientRect();return{x:r.left-rect.left,y:r.top-rect.top,right:r.right-rect.left,bottom:r.bottom-rect.top,cx:r.left-rect.left+r.width/2,cy:r.top-rect.top+r.height/2,w:r.width,h:r.height};};
  const e=box('extract'),r=box('retrieve'),t=box('task'),p=box('empathy'),c=box('conversation'),a=box('source-app'),s=box('source-text'),defs=[];
  const rowY=(id,selector)=>{const row=$(selector,$('#'+id)).getBoundingClientRect();return row.top-rect.top+row.height/2;};
- const extractOutput=rowY('extract','.node-output'),retrieveInput=rowY('retrieve','.node-input'),taskOutput=rowY('task','.node-output'),empathyOutput=rowY('empathy','.node-output'),chatResult=rowY('conversation','#chat-result'),chatReply=rowY('conversation','.message-row:last-child .message');
+ const extractOutput=e.y+e.h*.65,retrieveInput=r.y+r.h*.5,taskOutput=t.y+t.h*.6,empathyOutput=p.y+p.h*.6,chatResult=rowY('conversation','#chat-result'),chatReply=rowY('conversation','.message-row:last-child .message');
  const add=(source,target,type,points,time,scenario=null)=>defs.push({source,target,type,points,time,scenario});
- if(window.innerWidth>=1100){
-   add('app','extract','blue',[[a.cx,a.bottom],[a.cx,e.y]],[.1,.7]);add('text','extract','rose',[[s.cx,s.bottom],[s.cx,e.y-40],[e.right-24,e.y-40],[e.right-24,e.y]],[.1,.9]);
+ if(window.innerWidth>=1100||document.documentElement.classList.contains('presentation')){
+   add('app','extract','blue',[[a.cx,a.bottom],[a.cx,e.y]],[.1,.7]);add('text','extract','rose',[[s.cx,s.bottom],[s.cx,e.y-32],[e.right-24,e.y-32],[e.right-24,e.y]],[.1,.9]);
    const gap=c.x-e.right;
-   for(const [type,offset,rail]of [['blue',gap*.3,e.y-28],['rose',gap*.65,e.y-16]]){const shift=type==='blue'?-6:6;add('extract','retrieve',type,[[e.right,extractOutput+shift],[e.right+offset,extractOutput+shift],[e.right+offset,rail],[r.x-offset,rail],[r.x-offset,retrieveInput+shift],[r.x,retrieveInput+shift]],[1,3.5]);}
+   for(const [type,offset,rail]of [['blue',gap*.3,e.y-20],['rose',gap*.65,e.y-8]]){const shift=type==='blue'?-6:6;add('extract','retrieve',type,[[e.right,extractOutput+shift],[e.right+offset,extractOutput+shift],[e.right+offset,rail],[r.x-offset,rail],[r.x-offset,retrieveInput+shift],[r.x,retrieveInput+shift]],[1,3.5]);}
    for(const [type,offset]of [['blue',34],['rose',22]])add('retrieve','task',type,[[r.right-offset,r.bottom],[t.right-offset,t.y]],[4,4.8],'work');
    add('retrieve','empathy','rose',[[r.right,r.y+112],[rect.width+12,r.y+112],[rect.width+12,rect.height+22],[p.cx,rect.height+22],[p.cx,p.bottom]],[4,7],'support');
    for(const [type,shift]of [['blue',-6],['rose',6]]){const rail=(t.x+c.right)/2+shift;add('task','conversation',type,[[t.x,taskOutput+shift],[rail,taskOutput+shift],[rail,chatResult+shift],[c.right,chatResult+shift]],[5.3,6.1],'work');}
@@ -147,4 +159,4 @@ function animate(time){if(state.lastTime!==null&&state.playing&&state.revealed&&
 let resizeFrame;const resize=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(rebuildWires);};
 if(window.ResizeObserver){const observer=new ResizeObserver(resize);observer.observe(stage);observer.observe($('#conversation'));}
 window.addEventListener('resize',resize);motion.addEventListener('change',e=>setMotion(!e.matches));
-renderScenario();setMotion(state.playing);requestAnimationFrame(animate);
+syncPerspective();renderScenario();setMotion(state.playing);requestAnimationFrame(animate);

@@ -58,3 +58,44 @@ window.COWORK.flows = {
   task: {kind:'Task harness',input:[['rose','含记忆的任务上下文','当前问题、召回记忆与工具证据'],['blue','工具能力与执行规则','工具 schema、访问权限与确认边界']],operation:'规划与工具调用，生成核验，中断后恢复',output:'任务结果与执行状态',example:'一页汇报草稿，数字标记待核验',note:'对外操作等待确认；失败后保留已提交状态'},
   empathy: {kind:'Response policy',input:[['rose','用户画像与历史经历','例：上次汇报被问住后的感受'],['blue','当前表达与回应边界','例：“别再给我列待办了”']],operation:'结合记忆选择共情策略，校验当前意愿',output:'贴合当前需要的共情回应',example:'停止推动任务，先倾听和澄清',note:'历史帮助理解，当前表达决定回应方式'}
 };
+
+// Two professional perspectives on the same four nodes. The conversation is
+// the third, user-facing perspective and does not change when these are flipped.
+window.COWORK.lenses = {
+ extract: {
+  steps: ['采集多源信号', '调用抽取接口', 'Schema 校验入库'],
+  bridge: '字段抽出来了，隐式偏好就读懂了吗？',
+  category: '抽取评测与数据',
+  question: '能提取字段，不等于读懂话外之意。',
+  method: 'AlpsBench 从真实对话标注隐式记忆，核验抽取是否保留原文证据、适用对象与语境。',
+  example: '“领导只问建议” → 面向这位负责人，建议前置。',
+  criterion: '区分隐式偏好与临时约束，避免无依据的画像推断。'
+ },
+ retrieve: {
+  steps: ['权限与时效过滤', 'Embedding 召回', '重排与缓存'],
+  bridge: '相似内容找到了，真正影响决定的呢？',
+  category: '逻辑检索方法与评测',
+  question: '语义相近，不等于逻辑上应该想起。',
+  method: 'RootMem 离线提炼规则与证据，在线按需激活；IMLogic 检验语义干扰下的逻辑召回。',
+  example: '“粗估被当成承诺” → 这次表达估计时，标明不确定性。',
+  criterion: '既看关键记忆能否召回，也关注在线推理的成本与延迟。'
+ },
+ task: {
+  steps: ['组装记忆上下文', '模型与工具执行', '核验并等待确认'],
+  bridge: '回复生成了，记忆是否用对、用多？',
+  category: '记忆使用的多目标后训练',
+  question: '把记忆塞进上下文，不等于模型会用。',
+  method: '小艺：构造误用与过度个性化评测，以多目标奖励、GRPO 和选择性 OPSD 优化记忆取舍。',
+  example: '数字标“待核验”；私人焦虑不写进对外草稿。',
+  criterion: '任务质量、记忆使用、情商表现与个性化克制共同评价。'
+ },
+ empathy: {
+  steps: ['识别当前情绪', '拼接画像与提示词', '基座模型生成'],
+  bridge: '能给安慰，是否适合这个人的此刻？',
+  category: '个性化共情与奖励建模',
+  question: '基模会安慰，不等于懂这个人要什么。',
+  method: 'PereGRM 按用户画像生成评价准则，以细粒度奖励优化共情策略，匹配经历与当前需要。',
+  example: '“别再列待办” → 先倾听；想演练时，再进入陪练。',
+  criterion: '评价是否适合这个用户，而不只是语气是否温柔。'
+ }
+};
