@@ -221,3 +221,59 @@ dialog.figure-dialog { padding:0; background:linear-gradient(130deg,#fffffff0,#e
 @media(prefers-reduced-motion:reduce) {
  *,*:before,*:after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
 }
+
+/* The contracts describe the pipeline; examples remain subordinate. */
+.title-phrase { white-space:nowrap; }
+.scenario-brief { border-left:1px solid var(--border); padding:4px 0 4px 24px; }
+.scenario-brief>span { color:var(--muted); font-size:12px; line-height:20px; }
+.scenario-brief h2 { font-size:18px; line-height:28px; font-weight:500; margin:4px 0 8px; }
+.scenario-brief p { font-size:14px; line-height:24px; color:var(--secondary); max-width:420px; }
+.stage { grid-template-rows:minmax(80px,auto) minmax(480px,auto) 16px minmax(420px,auto); }
+.source { min-width:0; }.source span,.source small { white-space:normal; }
+.memory-card { display:flex; flex-direction:column; min-height:0; }
+.card-rotor { position:relative; inset:auto; display:grid; flex:1; margin:0; min-height:0; }
+.card-front { position:relative; inset:auto; min-height:0; }
+.card-controls { position:relative; inset:auto; flex:none; }
+.card-top { min-height:64px; padding-top:12px; padding-bottom:12px; }
+.node-pipeline { padding:16px; gap:12px; }
+.node-pipeline>div { grid-template-columns:28px minmax(0,1fr); gap:8px; }
+.node-pipeline dt { font-weight:500; color:var(--secondary); }
+.node-signal { display:block; padding-left:10px; }
+.node-signal strong { display:block; color:var(--ink); font-size:14px; font-weight:500; line-height:22px; }
+.node-signal small { display:block; color:var(--muted); font-size:12px; line-height:20px; }
+.node-input dd { gap:8px; }
+.node-output dd { padding:10px; }
+.node-output strong { font-size:15px; line-height:24px; }
+.node-output small { font-size:12px; line-height:20px; }
+.example-label { display:block; margin-top:8px; color:var(--muted); font-size:11px; line-height:16px; }
+.memory-candidates { display:flex; flex-wrap:wrap; gap:4px 6px; list-style:none; padding:0; margin:6px 0; }
+.memory-candidates li { padding:2px 6px; font-size:12px; line-height:20px; color:var(--secondary); background:#f4f4f6; border:1px solid var(--line); border-radius:3px; }
+.memory-candidates .memory-more { background:transparent; border-color:transparent; color:var(--muted); }
+.memory-bank { padding-top:6px; padding-bottom:6px; background:linear-gradient(115deg,#f4f4f6b3,#ffffff59); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.bank-categories { display:flex; flex-wrap:wrap; gap:2px 10px; margin:4px 0; }
+.bank-categories span { font-size:11px; line-height:18px; color:var(--muted); }
+.archived-evidence { display:flex; align-items:center; flex-wrap:wrap; gap:2px 6px; padding:4px 0 0; text-align:left; font-size:12px; line-height:20px; background:none; color:var(--secondary); }
+.archived-evidence>span { color:var(--muted); font-size:11px; }
+.archived-evidence svg { width:14px; height:14px; flex:none; }.archived-evidence:hover { color:var(--rose); }
+.context-package { display:flex; align-items:center; flex-wrap:wrap; gap:4px; margin:8px 0; }
+.context-package span { border:1px solid var(--line); background:#fff; font-size:12px; line-height:20px; padding:2px 5px; border-radius:3px; }
+.context-package span:nth-of-type(2) { border-color:#b7463955; }
+.context-package i { font-style:normal; font-size:12px; color:var(--muted); }
+.output-example { display:flex; align-items:baseline; gap:8px; font-size:13px; line-height:22px; color:var(--secondary); margin:8px 0; }
+.output-example>span { font-size:11px; color:var(--muted); flex:none; }
+.project-sources[hidden] { display:none; }
+@media (min-width:1100px) and (max-width:1270px) {
+ .stage { grid-template-rows:minmax(104px,auto) minmax(520px,auto) 16px minmax(460px,auto); }
+ .node-pipeline { padding:12px; }.source { padding:10px; }.source span { font-size:13px; }
+}
+@media (min-width:761px) and (max-width:1099px) {
+ .stage { grid-template-rows:auto minmax(80px,auto) auto auto; }
+}
+@media (max-width:760px) {
+ .scenario-brief { padding-left:16px; }.scenario-brief p { max-width:none; }
+ .stage { grid-template-rows:auto minmax(104px,auto) repeat(4,auto); }
+ .source-pair { align-items:stretch; }.source { padding:10px; }
+ .source span { font-size:13px; line-height:20px; }.source small { font-size:11px; line-height:18px; }
+ .card-back-content { max-height:380px; }.node-pipeline { padding:16px; }
+}
+.stage.surface-only { grid-template-rows:auto; }

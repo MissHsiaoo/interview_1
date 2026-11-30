@@ -53,8 +53,8 @@ window.COWORK = {
 
 // The overview presents each module as a typed input / processing / output node.
 window.COWORK.flows = {
-  extract: {kind:'Extraction',input:[['blue','应用事实','文档、日历与编辑记录'],['rose','对话线索','“一页就够，会前还得带新人”']],operation:'识别隐式偏好 · 绑定原话与语境',output:'建议前置；本次材料限一页',contract:'候选记忆',note:'原文证据 / 时间范围 / 适用对象'},
-  retrieve: {kind:'Retrieval',input:[['blue','当前任务','准备明早汇报，核对材料'],['rose','历史记忆','上次把粗估说成了承诺']],operation:'权限与时效过滤 · 语义检索 + 逻辑匹配',output:'表达估计时，说明不确定性',contract:'相关上下文',note:'保留依据 / 选择真正影响决定的记忆'},
-  task: {kind:'Task harness',input:[['blue','文档证据','正文“预计三周”，批注“初估”'],['rose','记忆约束','标明不确定性，保护私人经历']],operation:'组装上下文 · 生成核验 · 失败恢复',output:'一页汇报草稿，数字标记待核验',contract:'待用户确认',note:'对外操作需确认 / 中断后按状态恢复'},
-  empathy: {kind:'Response policy',input:[['blue','当前情境','汇报前焦虑，担心再次被问住'],['rose','明确边界','“别再给我列待办了”']],operation:'结合画像选择策略 · 校验当前意愿',output:'停止推动任务，先倾听和澄清',contract:'个性化回应',note:'允许用户纠正 / 避免过度个性化'}
+  extract: {kind:'Extraction',input:[['blue','应用侧用户信息','例：应用画像、文档与日程记录'],['rose','用户对话与交互历史','例：间接表达的偏好、经历与需求']],operation:'识别事实与隐式偏好，绑定证据和适用范围',output:'结构化候选记忆集',memories:['汇报建议前置','本次材料限一页','会前带新人','数字待核验','外发前先确认'],note:'每条保留来源、时效与适用对象；推断待核验'},
+  retrieve: {kind:'Retrieval',input:[['blue','当前问题与任务状态','例：准备汇报，核对材料']],bank:['工作经历','协作偏好','任务约束','日程事实','情绪反馈'],operation:'权限与时效过滤，联合语义检索和逻辑匹配',output:'召回记忆注入模型上下文',context:['当前问题','召回记忆','工具证据'],note:'带来源的记忆与当前问题一起输入模型，参与回复'},
+  task: {kind:'Task harness',input:[['rose','含记忆的任务上下文','当前问题、召回记忆与工具证据'],['blue','工具能力与执行规则','工具 schema、访问权限与确认边界']],operation:'规划与工具调用，生成核验，中断后恢复',output:'任务结果与执行状态',example:'一页汇报草稿，数字标记待核验',note:'对外操作等待确认；失败后保留已提交状态'},
+  empathy: {kind:'Response policy',input:[['rose','用户画像与历史经历','例：上次汇报被问住后的感受'],['blue','当前表达与回应边界','例：“别再给我列待办了”']],operation:'结合记忆选择共情策略，校验当前意愿',output:'贴合当前需要的共情回应',example:'停止推动任务，先倾听和澄清',note:'历史帮助理解，当前表达决定回应方式'}
 };

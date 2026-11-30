@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f3f3f2">
-  <meta name="description" content="一次汇报之后，CoWork 该记住什么？通过记忆抽取、逻辑召回、任务回复与个性化共情，探索 Personalized Collaborative Agents。">
+  <meta name="description" content="CoWork Agent 的记忆工作流：从多源记忆抽取、逻辑召回与上下文组装，到任务回复和个性化共情。">
   <title>Building Personalized Collaborative Agents · CoWork</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23fff' stroke='%23171717' stroke-width='2' d='M1 1h38v38H1z'/%3E%3Cpath fill='%23b74639' d='M2 2h13v20H2z'/%3E%3Cpath fill='%2324539a' d='M17 24h21v14H17z'/%3E%3Cpath stroke='%23171717' stroke-width='2' d='M16 1v38M1 23h38'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css">
@@ -20,15 +20,15 @@
   </header>
   <main class="shell">
     <section class="story-intro" aria-labelledby="page-title">
-      <div><p class="eyebrow">个性化协作 Agent · 研究与实践</p><h1 id="page-title">一次汇报之后，<br class="mobile-break">CoWork 该记住什么？</h1><p class="story-context">用户明早要给负责人汇报。日历上排着会前得带的新人，文档里有个数字还没核实。还有一件留在上回聊天里的小事，会影响这次汇报。</p></div>
-      <button class="history-note" data-detail="history"><span>上次会后，用户说过</span><q>那个排期我本来只是粗估，讲的时候却说得像板上钉钉。后来被问怎么算的，我一下答不上来。</q><small>一段旧对话，怎样影响这次回应</small></button>
+      <div><p class="eyebrow">Personalized collaboration pipeline</p><h1 id="page-title">CoWork Agent 的<span class="title-phrase">记忆工作流</span></h1><p class="story-context">抽取多源用户记忆，召回相关历史并组装上下文，支持任务执行与个性化回应。</p></div>
+      <aside class="scenario-brief" aria-label="工作流演示场景"><span>演示场景</span><h2>明早的工作汇报</h2><p>日历里有会前带新人的安排，文档里有待核验的数字。旧对话中的一次汇报经历，也会影响此刻的回复。</p></aside>
     </section>
-    <div class="section-heading-line"><div><span class="section-kicker">工作机制</span><h2>从用户原话，到此刻的回复</h2></div><p>选择工业或研究视角，查看方法与依据</p></div>
+    <div class="section-heading-line"><div><span class="section-kicker">工作机制</span><h2>记忆抽取、召回与使用</h2></div><p>流程展示通用机制，对话展示具体应用</p></div>
     <div class="stage" id="stage">
       <svg class="wiring" id="wiring" aria-hidden="true"><g id="routes"></g><g id="particles"></g></svg>
       <div class="source-pair engineering" id="sources" aria-label="两类记忆来源">
-        <button class="source source-app" id="source-app" data-detail="sources"><span>应用 / Tool call</span><small>文档 · 日历 · 行为记录</small></button>
-        <button class="source source-text" id="source-text" data-detail="sources"><span>聊天文本</span><small>经历 · 偏好 · 当下边界</small></button>
+        <button class="source source-app" id="source-app" data-detail="sources"><span>其他来源的用户记忆</span><small>应用画像 · 行为记录</small></button>
+        <button class="source source-text" id="source-text" data-detail="sources"><span>来自对话的个性化记忆</span><small>隐式偏好 · 经历与需求</small></button>
       </div>
       <div class="legend engineering"><span><i class="line blue"></i>应用事实与行为线索</span><span><i class="line rose"></i>对话中的个性化记忆</span><small id="flow-caption">抽取 · 召回 · 用于任务回复</small></div>
       <section class="conversation" id="conversation" aria-label="CoWork 示例对话">

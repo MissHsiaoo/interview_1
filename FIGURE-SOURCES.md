@@ -1,6 +1,6 @@
 # Project figure sources
 
-Twenty-two explanatory units across twelve chapters pair text with a figure. Images preserve their original content. Figures can be enlarged independently of the project window.
+Twenty-three explanatory units across twelve chapters pair text with a figure. Images preserve their original content. Figures can be enlarged independently of the project window.
 
 ## AlpsBench
 
@@ -28,6 +28,7 @@ Primary source: https://arxiv.org/html/2606.23283v2
 
 Source: the user's Huawei conclusion deck, personalized memory utilization section. At the user's request, the website omits quantitative results, dataset size, candidate counts, scoring thresholds, model-number labels and training hyperparameters. Original evidence remains in the user's source deck, which has not been changed.
 
+- `assets/huawei/evaluation.svg`: qualitative diagram of evaluation scenario design, seed-driven generation, programmatic validation, semantic audit, feedback revision and judging; based on slides 48–50 of the conclusion deck. No dataset size, thresholds, model versions or scores.
 - `assets/huawei/objectives.svg`: joint evaluation of task quality, memory use, emotional response and appropriate personalization.
 - `assets/huawei/data.svg`: failure-mechanism-driven generation, audit and repair; no scale claims.
 - `assets/huawei/grpo.svg`: diverse same-input candidates, combined rewards and relative policy updates; no numerical configuration.
