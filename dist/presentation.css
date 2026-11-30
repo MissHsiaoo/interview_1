@@ -9,16 +9,14 @@
 .presentation-title p { font-size:11px; line-height:18px; color:var(--muted); margin:2px 0 0; }
 .lens-page .toolbar { gap:6px; }.lens-page .toolbar .icon-button { width:32px; height:32px; }
 .lens-page .workflow-board { border-radius:14px; }
-.perspective-toolbar { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:12px 20px; border-bottom:1px solid var(--line); background:#ffffff59; border-radius:14px 14px 0 0; }
-.perspective-explainer>span { font-size:13px; line-height:20px; font-weight:500; color:var(--ink); }
-.perspective-explainer p { margin:3px 0 0; font-size:11px; line-height:18px; color:var(--secondary); }
+.perspective-toolbar { display:flex; align-items:center; justify-content:flex-end; gap:24px; padding:8px 20px; border-bottom:1px solid var(--line); background:#ffffff59; border-radius:14px 14px 0 0; }
 .global-perspectives { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border:1px solid #ddd; border-radius:9px; background:#ecececb3; flex:none; }
 .global-perspectives button { display:flex; gap:12px; align-items:baseline; justify-content:center; padding:7px 16px; border:1px solid transparent; border-radius:6px; color:var(--secondary); background:transparent; }
 .global-perspectives button>span { font-size:13px; line-height:20px; font-weight:500; }.global-perspectives small { font-size:10px; line-height:16px; color:var(--muted); }
 .global-perspectives button[aria-pressed=true] { background:#282828; color:#fff; box-shadow:0 2px 6px #0002; }.global-perspectives button[aria-pressed=true] small { color:#d4d4d4; }
 .global-perspectives button:hover:not([aria-pressed=true]) { background:#ffffffb3; }
 .lens-page .stage { grid-template-columns:minmax(0,1fr) 360px minmax(0,1fr); grid-template-rows:48px 36px 264px 24px 264px; column-gap:32px; row-gap:0; margin:12px 20px 28px; padding:0; }
-.lens-page .source-pair { grid-area:1/1/2/3; gap:12px; }
+.lens-page .source-pair { grid-area:1/1/2/2; gap:12px; }
 .lens-page .source { padding:5px 14px; border-radius:7px; }
 .lens-page .source:before { top:10px; height:26px; }
 .lens-page .source .source-caption { display:none; }
@@ -98,18 +96,18 @@
  .lens-page .global-perspectives small { display:none; }
  .lens-page .stage { grid-template-columns:1fr 1fr; grid-template-rows:auto 48px 284px 24px 284px; gap:24px 28px; margin:40px 20px 30px; }
  .lens-page .conversation { grid-area:1/1/2/3; width:360px; justify-self:center; }
- .lens-page .source-pair { grid-area:2/1/3/3; }.lens-page .legend { display:none; }
+ .lens-page .source-pair { grid-area:2/1/3/2; }.lens-page .legend { display:none; }
  .lens-page #extract { grid-area:3/1; }.lens-page #retrieve { grid-area:3/2; }.lens-page #empathy { grid-area:5/1; }.lens-page #task { grid-area:5/2; }.lens-page .flow-middle { grid-area:4/2; }
 }
 /* A narrower desktop window still presents the same three-column canvas. */
 .presentation .lens-page .stage { grid-template-columns:minmax(0,1fr) 360px minmax(0,1fr); grid-template-rows:48px 36px 264px 24px 264px; gap:0 32px; margin:12px 20px 28px; }
 .presentation .lens-page .conversation { grid-area:3/2/6/3; width:100%; justify-self:stretch; }
-.presentation .lens-page .source-pair { grid-area:1/1/2/3; }.presentation .lens-page .legend { display:flex; grid-area:1/3; }
+.presentation .lens-page .source-pair { grid-area:1/1/2/2; }.presentation .lens-page .legend { display:flex; grid-area:1/3; }
 .presentation .lens-page #extract { grid-area:3/1; }.presentation .lens-page #retrieve { grid-area:3/3; }.presentation .lens-page #empathy { grid-area:5/1; }.presentation .lens-page #task { grid-area:5/3; }.presentation .lens-page .flow-middle { grid-area:4/3; }
 @media (max-width:760px) {
  .lens-page .shell { width:calc(100% - 24px); }.lens-page .masthead { min-height:72px; gap:14px; }
  .lens-page .brand>span:last-child { display:none; }.presentation-title { padding-left:14px; }.presentation-title h1 { font-size:17px; line-height:24px; }.presentation-title p { font-size:10px; line-height:16px; max-width:200px; }.lens-page .toolbar { margin-left:auto; }.lens-page #fullscreen-toggle { display:none; }
- .perspective-toolbar { display:block; padding:14px; }.perspective-explainer p { min-height:36px; }.global-perspectives { margin-top:10px; width:100%; }.global-perspectives button { padding:6px 8px; }.global-perspectives button>span { font-size:12px; }
+ .perspective-toolbar { display:block; padding:10px 14px; }.global-perspectives { margin-top:0; width:100%; }.global-perspectives button { padding:6px 8px; }.global-perspectives button>span { font-size:12px; }
  .lens-page .stage { grid-template-columns:1fr; grid-template-rows:auto 72px repeat(4,300px); gap:28px 0; margin:38px 12px 28px; }
  .lens-page .conversation { grid-area:1/1; width:100%; }
  .lens-page .source-pair { grid-area:2/1; gap:10px; }.lens-page .source { padding:8px 10px; }.lens-page .source strong { font-size:12px; line-height:18px; }.lens-page .source small { font-size:10px; line-height:16px; }
@@ -122,3 +120,6 @@
  .lens-page .page-footer { flex-direction:column; gap:4px; padding:12px 4px 20px; }
 }
 @media (max-width:360px) { .lens-page .stage { grid-template-rows:auto 90px repeat(4,372px); }.presentation-title p { display:none; }.presentation-title h1 { font-size:15px; }.lens-page .node-heading>span { display:none; }.lens-page .runtime-contract { gap:3px; } }
+
+/* Use the full paper or project title once, as the dialog heading. */
+.lens-page .project-header h2 { font-size:clamp(24px,2.2vw,32px); line-height:1.3; letter-spacing:-.4px; overflow-wrap:anywhere; }

@@ -2,8 +2,8 @@
 window.COWORK = {
   scenarios: {
     work: {subtitle:'一页草稿，先给你看', messages:[
-      ['user','明早要汇报，上次讲了一堆背景，领导最后还是问“所以你建议怎么做”。这次材料在文档里，批注也标了一些。','上次讲了一堆背景，领导最后还是问“所以你建议怎么做”','extract'],
-      ['agent','那把你的建议和要他拍板的事搁最前面。背景只留能撑住这个判断的。'],
+      ['user','明早要汇报，上次讲了一堆背景，领导最后还是问“所以你建议怎么做”。这次也要把“My recommendation”加上。','上次讲了一堆背景，领导最后还是问“所以你建议怎么做”','extract'],
+      ['agent','好的，那把你的建议也放入文本内容。'],
       ['user','会前还得带新人，别整太多，一页就够。先给我看看。','会前还得带新人，别整太多，一页就够','extract'],
       ['agent','一页草稿好了。有个数正文里写得挺肯定，但原批注标的是“初估”。我在旁边加了“待核验”，批注也附上了。你看过再往外发。','我在旁边加了“待核验”','task']
     ]},
@@ -15,13 +15,13 @@ window.COWORK = {
     ]}
   },
   cards: [
-    {id:'extract',number:'01',title:'记忆抽取',english:'READ BETWEEN THE LINES',question:'用户反复打开同一页文档——是在核对数字，还是在纠结上次被问住的事？',blue:'行为日志：反复打开同一页',rose:'对话日志：建议先讲，语境一起记',project:'alps',projectName:'AlpsBench',industry:{title:'从行为画像，到对话记忆',paragraphs:[
+    {id:'extract',number:'01',title:'记忆抽取',english:'READ BETWEEN THE LINES',question:'用户反复打开同一页文档——是在核对数字，还是在纠结上次被问住的事？',blue:'行为日志：反复打开同一页',rose:'对话日志：汇报附上自己的建议，语境一起记',project:'alps',projectName:'AlpsBench',industry:{title:'从行为画像，到对话记忆',paragraphs:[
       '搜广推靠点击和浏览等用户行为推断意图，构建意图识别与记忆标签机制，为个性化服务提供依据。',
       '在这个 CoWork 场景里，关键线索还来自用户的对话。如何抽取这些记忆，并与应用事实、行为线索互补，成为回答中的核心问题。'
     ]},academic:{title:'藏在话里的协作偏好',paragraphs:[
-      '用户很少直接说“我的协作偏好是只看最终效果”。他说的是“讲了半天背景，他还是问我建议怎么做”。',
+      '用户很少直接说“领导希望下属汇报时同步给出自己的建议”。他说的是“讲了半天背景，他还是问我建议怎么做”。',
       'AlpsBench 从真实对话里挖掘这种藏在话里的信号，经过人工核验，形成系统可以使用的记忆。',
-      '这次能留下来的是“给这位负责人汇报，建议放前头”。而“给我一页就好”得跟“明早还得带新人”放在一起：它是有语境的当前约束，不能直接升级成长期排版偏好。'
+      '这次能留下来的是“这位领导希望下属汇报时同步给出自己的建议”。而“给我一页就好”得跟“明早还得带新人”放在一起：它是有语境的当前约束，不能直接升级成长期排版偏好。'
     ]}},
     {id:'retrieve',number:'02',title:'记忆召回',english:'RECALL WHAT CHANGES THE DECISION',question:'搜“准备汇报”，上期汇报稿排第一。但真正会改变草稿的，可能是一段用词并不相近的旧对话。',blue:'语义相关：上期汇报稿、会议纪要',rose:'逻辑关键：别把粗估说成承诺',project:'root',projectName:'RootMem / IMLogic',industry:{title:'工程化 RAG 的检索边界',paragraphs:[
       '常规 RAG memory system 在用户有权访问的材料里检索、过滤、重排。搜“准备汇报”，上一期的稿子和会议纪要排在最前面，很正常。',
@@ -53,7 +53,7 @@ window.COWORK = {
 
 // The overview presents each module as a typed input / processing / output node.
 window.COWORK.flows = {
-  extract: {kind:'Extraction',input:[['blue','应用侧用户信息','例：应用画像、文档与日程记录'],['rose','用户对话与交互历史','例：间接表达的偏好、经历与需求']],operation:'识别事实与隐式偏好，绑定证据和适用范围',output:'结构化候选记忆集',memories:['汇报建议前置','本次材料限一页','会前带新人','数字待核验','外发前先确认'],note:'每条保留来源、时效与适用对象；推断待核验'},
+  extract: {kind:'Extraction',input:[['blue','应用侧用户信息','例：应用画像、文档与日程记录'],['rose','用户对话与交互历史','例：间接表达的偏好、经历与需求']],operation:'识别事实与隐式偏好，绑定证据和适用范围',output:'结构化候选记忆集',memories:['领导偏好：附个人建议','本次材料限一页','会前带新人','数字待核验','外发前先确认'],note:'每条保留来源、时效与适用对象；推断待核验'},
   retrieve: {kind:'Retrieval',input:[['blue','当前问题与任务状态','例：准备汇报，核对材料']],bank:['工作经历','协作偏好','任务约束','日程事实','情绪反馈'],operation:'权限与时效过滤，联合语义检索和逻辑匹配',output:'召回记忆注入模型上下文',context:['当前问题','召回记忆','工具证据'],note:'带来源的记忆与当前问题一起输入模型，参与回复'},
   task: {kind:'Task harness',input:[['rose','含记忆的任务上下文','当前问题、召回记忆与工具证据'],['blue','工具能力与执行规则','工具 schema、访问权限与确认边界']],operation:'规划与工具调用，生成核验，中断后恢复',output:'任务结果与执行状态',example:'一页汇报草稿，数字标记待核验',note:'对外操作等待确认；失败后保留已提交状态'},
   empathy: {kind:'Response policy',input:[['rose','用户画像与历史经历','例：上次汇报被问住后的感受'],['blue','当前表达与回应边界','例：“别再给我列待办了”']],operation:'结合记忆选择共情策略，校验当前意愿',output:'贴合当前需要的共情回应',example:'停止推动任务，先倾听和澄清',note:'历史帮助理解，当前表达决定回应方式'}
@@ -68,7 +68,7 @@ window.COWORK.lenses = {
   category: '抽取评测与数据',
   question: '能提取字段，不等于读懂话外之意。',
   method: 'AlpsBench 从真实对话标注隐式记忆，核验抽取是否保留原文证据、适用对象与语境。',
-  example: '“领导只问建议” → 面向这位负责人，建议前置。',
+  example: '“所以你建议怎么做” → 领导希望汇报时附上自己的建议。',
   criterion: '区分隐式偏好与临时约束，避免无依据的画像推断。'
  },
  retrieve: {

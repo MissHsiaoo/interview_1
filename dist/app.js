@@ -28,7 +28,7 @@ function syncPerspective(){
  const values=$$('.memory-card').map(el=>el.dataset.perspective),all=values.every(v=>v===values[0])?values[0]:'mixed';
  stage.dataset.perspective=all;
  $$('[data-all-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.allMode===all)));
- $('#perspective-summary').textContent=all==='industry'?'应用工程：不改模型权重，组织调用与可靠执行。':all==='academic'?'模型研究与训练：定位能力缺口，构造评测、方法与训练信号。':'正在对照不同视角；也可以统一切换四个模块。';
+ $('.global-perspectives').setAttribute('aria-label', '统一切换四个模块的视角；当前'+(all==='industry'?'全部为应用工程':all==='academic'?'全部为模型研究与训练':'为混合视角'));
 }
 function switchCard(id,requested){
  const el=$('#'+id);if(!el)return;
@@ -45,7 +45,7 @@ $$('[data-all-mode]').forEach(button=>button.addEventListener('click',()=>{cards
 function renderScenario(){
  const scene=scenarios[state.scenario];$('#chat-subtitle').textContent=scene.subtitle;
  $('#chat-body').innerHTML=scene.messages.map(([role,text,evidence,detail],i)=>{let copy=escapeHTML(text);if(evidence)copy=copy.replace(escapeHTML(evidence),`<a href="#${detail}" class="evidence" data-detail="${detail}" aria-haspopup="dialog">${escapeHTML(evidence)}</a>`);return `<div class="message-row ${role}"><div class="message-author"><span class="message-avatar" aria-hidden="true">${role==='user'?'<svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3"/><path d="M4 17v-2a6 6 0 0 1 12 0v2"/></svg>':'<svg viewBox="0 0 20 20"><path d="m4 6 6-3 6 3v8l-6 3-6-3zM4 6l6 3 6-3M10 9v8"/></svg>'}</span><span>${role==='user'?'你':'CoWork'}</span></div><div class="message ${role}" aria-label="${role==='user'?'用户':'CoWork'}，第 ${i+1} 条消息">${copy}</div></div>`;}).join('');
- $('#chat-result').innerHTML=state.scenario==='work'?`<button class="chat-artifact" data-detail="task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg><span><strong>汇报草稿</strong><small>已标注待核验 · 等待你的确认</small></span><svg class="artifact-open" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button>`:`<button class="chat-support-note" data-detail="empathy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12v10H8l-4 4zM7 7h6M7 10h4"/></svg><span>先倾听，不继续推进待办</span><span>回应依据</span></button>`;
+ $('#chat-result').innerHTML=state.scenario==='work'?`<button class="chat-artifact" data-detail="extract"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg><span><strong>协作记忆</strong><small>领导希望下属汇报时同步给出自己的建议。</small></span><svg class="artifact-open" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button>`:`<button class="chat-support-note" data-detail="empathy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12v10H8l-4 4zM7 7h6M7 10h4"/></svg><span>先倾听，不继续推进待办</span><span>回应依据</span></button>`;
  $('#chat-body').setAttribute('aria-labelledby','tab-'+state.scenario);
  $$('[data-scenario]').forEach(b=>{const selected=b.dataset.scenario===state.scenario;b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;});
  $('#flow-caption').textContent=state.scenario==='work'?'当前路径：抽取 / 召回 / 任务回复':'当前路径：抽取 / 召回 / 个性化共情';
@@ -62,8 +62,8 @@ const detailHeader=(label,title,lead)=>`<p class="detail-eyebrow">${label}</p><h
 function detailMarkup(key){
  if(key==='sources')return detailHeader('两类记忆来源','同一个动作，可能有不同的原因。','应用行为告诉我们发生了什么；对话补充“为什么”和此刻需要什么。两类信号保留各自来源，一起参与判断。')+`<section class="detail-block"><h3 class="blue-text">其他来源的用户记忆</h3><p>文档正文写“预计三周”，原批注标“初估”；日历排着带新人；编辑记录显示用户反复打开同一页。这些是事实或行为线索。</p></section><section class="detail-block"><h3 class="rose-text">来自对话的个性化记忆</h3><p>“讲了一堆背景，领导还是问我建议怎么做”提示面向这位负责人的表达方式；“别再给我列待办”给出这一次回应的边界。不能仅凭打开文档的次数猜出这些原因。</p></section><p class="detail-note">网页展示的是场景示意，没有接入真实文档、日历或个人记录。</p>`;
  if(key==='history')return detailHeader('逻辑相关的记忆','这段旧经历，为什么现在值得想起？','它不会证明当前数字一定有错，但会提醒系统检查：有没有再次把不确定的估计说得太确定。')+`<section class="detail-block"><h3>上次会后的原话</h3><blockquote>“那个排期我本来只是粗估，讲的时候却说得像板上钉钉。后来被问怎么算的，我一下答不上来。”</blockquote><p>候选规则：对外表达估计时，标明不确定性，保留核验依据。规则与原话一起存，适用时再调出。</p></section><section class="detail-block"><h3>两种使用方式</h3><p>做汇报时，它提醒检查正文与批注；情绪支持时，它让 CoWork 能试探性地问：“是不是怕明天又被当场问住？”猜测需要用户确认。</p></section><div class="detail-actions"><button data-project="root">打开 RootMem / IMLogic 介绍</button></div>`;
- if(key==='extract')return detailHeader('记忆抽取','原话与语境，不能拆开记。','抽取的是有证据、有范围的记忆，不能把一次要求直接变成永久画像。')+`<section class="detail-block"><h3>隐式协作偏好</h3><blockquote>“上次讲了一堆背景，领导最后还是问‘所以你建议怎么做’。”</blockquote><p>候选记忆：给这位负责人汇报时，先给建议和待决策事项，再补支撑背景。</p></section><section class="detail-block"><h3>当前任务约束</h3><blockquote>“会前还得带新人，别整太多，一页就够。”</blockquote><p>本次会前时间有限，材料控制在一页。保留原因与时间范围，不直接记成“永远喜欢一页”。</p></section><div class="detail-actions"><button data-project="alps">打开 AlpsBench 介绍</button></div>`;
- if(key==='task')return detailHeader('记忆使用','让记忆影响判断，别泄露进交付物。','批注“初估”是直接依据；上次的经历提醒系统重视核验。两者的作用不同。')+`<section class="detail-block"><h3>草稿里应该有什么</h3><p>建议和待决策事项放最前；不确定的数字标注“待核验”，附上批注依据。对外分享之前等用户确认。</p></section><section class="detail-block"><h3>哪些内容留在私人对话</h3><p>用户上次被追问时的紧张和自我怀疑，不写进发给负责人的草稿。记忆利用看的是有帮助的取舍，不是复述历史的多少。</p></section><div class="detail-actions"><button data-project="xiaoyi">打开小艺实习工作介绍</button></div>`;
+ if(key==='extract')return detailHeader('记忆抽取','原话与语境，不能拆开记。','抽取的是有证据、有范围的记忆，不能把一次要求直接变成永久画像。')+`<section class="detail-block"><h3>隐式协作偏好</h3><blockquote>“上次讲了一堆背景，领导最后还是问‘所以你建议怎么做’。”</blockquote><p>候选记忆：这位领导希望下属汇报时同步给出自己的建议。记忆的主体是这位领导，适用于向其汇报的场景；不能记成用户偏好，也不能泛化到所有负责人。</p></section><section class="detail-block"><h3>当前任务约束</h3><blockquote>“会前还得带新人，别整太多，一页就够。”</blockquote><p>本次会前时间有限，材料控制在一页。保留原因与时间范围，不直接记成“永远喜欢一页”。</p></section><div class="detail-actions"><button data-project="alps">打开 AlpsBench 介绍</button></div>`;
+ if(key==='task')return detailHeader('记忆使用','让记忆影响判断，别泄露进交付物。','批注“初估”是直接依据；上次的经历提醒系统重视核验。两者的作用不同。')+`<section class="detail-block"><h3>草稿里应该有什么</h3><p>在正文中加入“My recommendation”，同步给出自己的建议；不确定的数字标注“待核验”，附上批注依据。对外分享之前等用户确认。</p></section><section class="detail-block"><h3>哪些内容留在私人对话</h3><p>用户上次被追问时的紧张和自我怀疑，不写进发给负责人的草稿。记忆利用看的是有帮助的取舍，不是复述历史的多少。</p></section><div class="detail-actions"><button data-project="xiaoyi">打开小艺实习工作介绍</button></div>`;
  return detailHeader('个性化共情','此刻，他已经说清楚需要什么。','历史帮助理解压力来源，最新表达划定回应边界。')+`<section class="detail-block"><h3>用户的明确边界</h3><blockquote>“别再给我列待办了。”</blockquote><p>停止推动任务，也不把这句话记成“用户永远不喜欢建议”。如果之后他想模拟被追问的场景，再切换到陪练。</p></section><section class="detail-block"><h3>一个可以被纠正的猜测</h3><p>“是不是怕明天又被当场问住？”以问题表达，不声称系统比本人更了解其内心。</p></section><div class="detail-actions"><button data-project="peregrm">打开个性化共情研究</button></div>`;
 }
 function openDetail(key){$('#detail-content').innerHTML=detailMarkup(key);if(!detailDialog.open)detailDialog.showModal();detailDialog.scrollTop=0;}
@@ -71,7 +71,7 @@ function openProject(id){
  const p=projects[id];if(!p)return;
  if(detailDialog.open)detailDialog.close();state.project=id;state.chapter=0;
  $('#project-breadcrumb').textContent='相关工作 / '+p.name;
- $('#project-header').innerHTML=`<p class="eyebrow">${p.eyebrow}</p><h2 id="project-title">${p.title}</h2><p class="project-paper-title">${p.paper}</p><p class="project-meta">${p.meta}</p><p class="project-lead">${p.lead}</p>`;
+ $('#project-header').innerHTML=`<p class="eyebrow">${p.eyebrow}</p><h2 id="project-title">${escapeHTML(p.title)}</h2><p class="project-meta">${p.meta}</p><p class="project-lead">${p.lead}</p>`;
  $('#project-tabs').innerHTML=p.chapters.map((c,i)=>`<button role="tab" id="project-tab-${i}" aria-controls="project-panel" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-chapter="${i}">${c.name}</button>`).join('');
  $('#project-sources').innerHTML=p.sources.length?`<span>资料与原文</span>${p.sources.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('')}`:'';
  $('#project-sources').hidden=!p.sources.length;
@@ -124,7 +124,7 @@ function rebuildWires(){
  const extractOutput=e.y+e.h*.65,retrieveInput=r.y+r.h*.5,taskOutput=t.y+t.h*.6,empathyOutput=p.y+p.h*.6,chatResult=rowY('conversation','#chat-result'),chatReply=rowY('conversation','.message-row:last-child .message');
  const add=(source,target,type,points,time,scenario=null)=>defs.push({source,target,type,points,time,scenario});
  if(window.innerWidth>=1100||document.documentElement.classList.contains('presentation')){
-   add('app','extract','blue',[[a.cx,a.bottom],[a.cx,e.y]],[.1,.7]);add('text','extract','rose',[[s.cx,s.bottom],[s.cx,e.y-32],[e.right-24,e.y-32],[e.right-24,e.y]],[.1,.9]);
+   add('app','extract','blue',[[a.cx,a.bottom],[a.cx,e.y]],[.1,.7]);add('text','extract','rose',[[s.cx,s.bottom],[s.cx,e.y]],[.1,.9]);
    const gap=c.x-e.right;
    for(const [type,offset,rail]of [['blue',gap*.3,e.y-20],['rose',gap*.65,e.y-8]]){const shift=type==='blue'?-6:6;add('extract','retrieve',type,[[e.right,extractOutput+shift],[e.right+offset,extractOutput+shift],[e.right+offset,rail],[r.x-offset,rail],[r.x-offset,retrieveInput+shift],[r.x,retrieveInput+shift]],[1,3.5]);}
    for(const [type,offset]of [['blue',34],['rose',22]])add('retrieve','task',type,[[r.right-offset,r.bottom],[t.right-offset,t.y]],[4,4.8],'work');
@@ -132,7 +132,7 @@ function rebuildWires(){
    for(const [type,shift]of [['blue',-6],['rose',6]]){const rail=(t.x+c.right)/2+shift;add('task','conversation',type,[[t.x,taskOutput+shift],[rail,taskOutput+shift],[rail,chatResult+shift],[c.right,chatResult+shift]],[5.3,6.1],'work');}
    const empathyRail=(p.right+c.x)/2;add('empathy','conversation','rose',[[p.right,empathyOutput],[empathyRail,empathyOutput],[empathyRail,chatReply],[c.x,chatReply]],[7.4,8.2],'support');
  }else if(window.innerWidth>760){
-   add('app','extract','blue',[[a.cx,a.bottom],[a.cx,e.y]],[.1,.7]);add('text','extract','rose',[[s.cx,s.bottom],[s.cx,s.bottom+14],[e.right-25,s.bottom+14],[e.right-25,e.y]],[.1,.9]);
+   add('app','extract','blue',[[a.cx,a.bottom],[a.cx,e.y]],[.1,.7]);add('text','extract','rose',[[s.cx,s.bottom],[s.cx,e.y]],[.1,.9]);
    for(const [type,shift]of [['blue',-5],['rose',5]]){const rail=(e.right+r.x)/2+shift;add('extract','retrieve',type,[[e.right,extractOutput+shift],[rail,extractOutput+shift],[rail,retrieveInput+shift],[r.x,retrieveInput+shift]],[1.3,2.5]);}
    for(const [type,offset]of [['blue',34],['rose',22]])add('retrieve','task',type,[[r.right-offset,r.bottom],[t.right-offset,t.y]],[3,4],'work');
    const middle=(r.bottom+p.y)/2;add('retrieve','empathy','rose',[[r.x+30,r.bottom],[r.x+30,middle],[p.cx,middle],[p.cx,p.y]],[3,4.6],'support');

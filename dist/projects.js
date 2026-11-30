@@ -3,7 +3,7 @@ window.COWORK.projects = {
   "alps": {
     "name": "AlpsBench",
     "eyebrow": "真实对话 · 隐式记忆",
-    "title": "用户没直说的，系统能记对吗？",
+    "title": "AlpsBench: An LLM Personalization Benchmark for Real-Dialogue Memorization and Preference Alignment",
     "paper": "AlpsBench: An LLM Personalization Benchmark for Real-Dialogue Memorization and Preference Alignment",
     "meta": "SIGIR 2026 · 真实对话中的记忆与偏好对齐",
     "lead": "把“记住了多少”拆成可检查的环节：抽取得对不对、召回准不准，最后有没有改善这个人的回答。",
@@ -39,7 +39,7 @@ window.COWORK.projects = {
   "root": {
     "name": "RootMem / IMLogic",
     "eyebrow": "语义相关与逻辑相关",
-    "title": "找得到旧稿，也要想起真正的约束",
+    "title": "Towards Root Memory: Benchmarking and Enhancing Implicit Logical Memory Retrieval for Personalized LLMs",
     "paper": "Towards Root Memory: Benchmarking and Enhancing Implicit Logical Memory Retrieval for Personalized LLMs",
     "meta": "共同作者 · arXiv 预印本 · WWW 2027 在投",
     "lead": "RootMem 把经历组织为规则与证据；IMLogic 检查系统能否摆脱“主题很像”的干扰，找到并使用真正影响决定的信息。",
@@ -71,7 +71,7 @@ window.COWORK.projects = {
   "xiaoyi": {
     "name": "小艺 · 个性化记忆使用",
     "eyebrow": "华为 · 个性化记忆使用",
-    "title": "记忆要用得准，也要懂得克制",
+    "title": "个性化大模型记忆使用 · 多目标奖励与选择性后训练",
     "paper": "个性化大模型记忆使用 · 多目标奖励与选择性后训练",
     "meta": "华为 · 小艺记忆功能研发实习生",
     "lead": "围绕记忆准确性、个性化适度性、任务质量与情绪回应，建立评测、数据和训练闭环。GRPO 提升整体质量，选择性 OPSD 把纠正信号落到具体问题片段。",
@@ -94,7 +94,7 @@ window.COWORK.projects = {
   "peregrm": {
     "name": "PereGRM · 个性化共情",
     "eyebrow": "用户画像与共情策略",
-    "title": "同样是焦虑，合适的支持可以完全不同",
+    "title": "From Empathy to Personalized Empathy: Adapting Empathetic Strategies to Individual Users",
     "paper": "From Empathy to Personalized Empathy: Adapting Empathetic Strategies to Individual Users",
     "meta": "共同作者 · Findings of EMNLP 2026 · 已录用",
     "lead": "把用户经历与画像带入共情评价，让模型学会为这个人选择支持方式，而不只是输出一段通用安慰。",
