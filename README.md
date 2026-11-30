@@ -6,7 +6,7 @@ CoWork 的交互式研究介绍页，使用原生 HTML、CSS 和 JavaScript。�
 
 本项目通过 `.github/workflows/pages.yml` 发布 `dist/`。在仓库的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，推送到 `main` 后会自动发布；也可以在 Actions 中手动运行 **Deploy GitHub Pages**。
 
-发布完成后的访问地址由 GitHub Pages 提供。网页和资源使用相对路径，可部署在仓库子路径下，不依赖 ChatGPT 登录、运行环境或 API。
+发布地址：[CoWork](https://misshsiaoo.github.io/interview_1/)。网页和资源使用相对路径，可部署在仓库子路径下，不依赖 ChatGPT 登录、运行环境或 API。
 
 ## 本地预览
 
