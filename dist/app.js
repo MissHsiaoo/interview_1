@@ -112,9 +112,9 @@ function rebuildWires(){
  const extractOutput=rowY('extract','.node-output'),retrieveInput=rowY('retrieve','.node-input'),taskOutput=rowY('task','.node-output'),empathyOutput=rowY('empathy','.node-output'),chatResult=rowY('conversation','#chat-result'),chatReply=rowY('conversation','.message-row:last-child .message');
  const add=(source,target,type,points,time,scenario=null)=>defs.push({source,target,type,points,time,scenario});
  if(window.innerWidth>=1100){
-   add('app','extract','blue',[[a.cx,a.bottom],[a.cx,e.y]],[.1,.7]);add('text','extract','rose',[[s.cx,s.bottom],[s.cx,e.y]],[.1,.7]);
+   add('app','extract','blue',[[a.cx,a.bottom],[a.cx,e.y]],[.1,.7]);add('text','extract','rose',[[s.cx,s.bottom],[s.cx,e.y-40],[e.right-24,e.y-40],[e.right-24,e.y]],[.1,.9]);
    const gap=c.x-e.right;
-   for(const [type,offset,rail]of [['blue',gap*.3,-25],['rose',gap*.65,-13]]){const shift=type==='blue'?-6:6;add('extract','retrieve',type,[[e.right,extractOutput+shift],[e.right+offset,extractOutput+shift],[e.right+offset,rail],[r.x-offset,rail],[r.x-offset,retrieveInput+shift],[r.x,retrieveInput+shift]],[1,3.5]);}
+   for(const [type,offset,rail]of [['blue',gap*.3,e.y-28],['rose',gap*.65,e.y-16]]){const shift=type==='blue'?-6:6;add('extract','retrieve',type,[[e.right,extractOutput+shift],[e.right+offset,extractOutput+shift],[e.right+offset,rail],[r.x-offset,rail],[r.x-offset,retrieveInput+shift],[r.x,retrieveInput+shift]],[1,3.5]);}
    for(const [type,offset]of [['blue',34],['rose',22]])add('retrieve','task',type,[[r.right-offset,r.bottom],[t.right-offset,t.y]],[4,4.8],'work');
    add('retrieve','empathy','rose',[[r.right,r.y+112],[rect.width+12,r.y+112],[rect.width+12,rect.height+22],[p.cx,rect.height+22],[p.cx,p.bottom]],[4,7],'support');
    for(const [type,shift]of [['blue',-6],['rose',6]]){const rail=(t.x+c.right)/2+shift;add('task','conversation',type,[[t.x,taskOutput+shift],[rail,taskOutput+shift],[rail,chatResult+shift],[c.right,chatResult+shift]],[5.3,6.1],'work');}
@@ -139,7 +139,7 @@ function rebuildWires(){
  const end=def.points.at(-1),prev=def.points.at(-2),l=Math.hypot(end[0]-prev[0],end[1]-prev[1])||1,dx=(end[0]-prev[0])/l,dy=(end[1]-prev[1])/l;
  const tip=[end[0]-dx*9,end[1]-dy*9];group.append(svgNode('path',{class:'wire-tip',stroke:color,d:`M ${tip[0]-dx*4+dy*2.5} ${tip[1]-dy*4-dx*2.5} L ${tip.join(' ')} L ${tip[0]-dx*4-dy*2.5} ${tip[1]-dy*4+dx*2.5}`}));
  for(const point of [def.points[0],end])group.append(svgNode('circle',{class:'wire-port',cx:point[0],cy:point[1],r:3.5,fill:'#fcfcfc',stroke:color,'stroke-width':1.3}));
- $('#routes').append(group);const particle=svgNode('g',{opacity:0});particle.append(svgNode('circle',{r:6,fill:color,class:'particle-glow'}),svgNode('circle',{r:2.1,fill:color}));$('#particles').append(particle);return{...def,path,group,particle,length:path.getTotalLength(),active};});paintParticles();
+ $('#routes').append(group);const particle=svgNode('g',{opacity:0});particle.append(svgNode('circle',{r:6,fill:color,class:'particle-glow'}),svgNode('circle',{r:2.8,fill:color,stroke:'#fff','stroke-width':1}));$('#particles').append(particle);return{...def,path,group,particle,length:path.getTotalLength(),active};});paintParticles();
 }
 function highlight(id){for(const wire of wires)wire.group.classList.toggle('is-active',!!id&&(wire.source===id||wire.target===id));}
 function paintParticles(){const time=(state.elapsed/1000)%10;for(const wire of wires){const[start,end]=wire.time,active=wire.active&&state.revealed&&time>=start&&time<=end;if(!active){wire.particle.setAttribute('opacity','0');continue;}const progress=(time-start)/(end-start),point=wire.path.getPointAtLength(progress*wire.length);wire.particle.setAttribute('transform',`translate(${point.x},${point.y})`);wire.particle.setAttribute('opacity',String(Math.min(1,progress*10,(1-progress)*10)));}}

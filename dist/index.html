@@ -2,15 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f3f3f2">
+  <meta name="theme-color" content="#f8f8f7">
   <meta name="description" content="CoWork Agent 的记忆工作流：从多源记忆抽取、逻辑召回与上下文组装，到任务回复和个性化共情。">
   <title>Building Personalized Collaborative Agents · CoWork</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23fff' stroke='%23171717' stroke-width='2' d='M1 1h38v38H1z'/%3E%3Cpath fill='%23b74639' d='M2 2h13v20H2z'/%3E%3Cpath fill='%2324539a' d='M17 24h21v14H17z'/%3E%3Cpath stroke='%23171717' stroke-width='2' d='M16 1v38M1 23h38'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./refinements.css">
   <link rel="stylesheet" href="./research-figures.css">
-  <link rel="stylesheet" href="./composition.css">
-  <script src="./content.js" defer></script><script src="./projects.js" defer></script><script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./composition.css?v=20261130-design">
+  <script src="./content.js" defer></script><script src="./projects.js" defer></script><script src="./app.js?v=20261130-design" defer></script>
 </head>
 <body>
   <header class="masthead shell">
@@ -20,15 +20,16 @@
   </header>
   <main class="shell">
     <section class="story-intro" aria-labelledby="page-title">
-      <div><p class="eyebrow">Personalized collaboration pipeline</p><h1 id="page-title">CoWork Agent 的<span class="title-phrase">记忆工作流</span></h1><p class="story-context">抽取多源用户记忆，召回相关历史并组装上下文，支持任务执行与个性化回应。</p></div>
-      <aside class="scenario-brief" aria-label="工作流演示场景"><span>演示场景</span><h2>明早的工作汇报</h2><p>日历里有会前带新人的安排，文档里有待核验的数字。旧对话中的一次汇报经历，也会影响此刻的回复。</p></aside>
+      <div class="hero-copy"><h1 id="page-title"><span class="hero-subject">CoWork Agent</span><span class="title-phrase">记忆工作流</span></h1><p class="story-context">抽取多源用户记忆，召回相关历史并组装上下文，支持任务执行与个性化回应。</p></div>
+      <aside class="scenario-brief" aria-label="工作流演示场景"><div class="scenario-caption"><span>本次演示</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg></div><h2>明早的工作汇报</h2><dl class="scenario-context"><div><dt>日程</dt><dd>会前带新人</dd></div><div><dt>文档</dt><dd>数字仍待核验</dd></div><div><dt>历史</dt><dd>一次被当场追问的经历</dd></div></dl></aside>
     </section>
-    <div class="section-heading-line"><div><span class="section-kicker">工作机制</span><h2>记忆抽取、召回与使用</h2></div><p>流程展示通用机制，对话展示具体应用</p></div>
+    <section class="workflow-board" aria-labelledby="workflow-title">
+    <div class="section-heading-line"><div><span class="section-kicker"><i aria-hidden="true"></i>交互工作流</span><h2 id="workflow-title">记忆抽取、召回与使用</h2></div><p>选择节点视角，探索背后的方法</p></div>
     <div class="stage" id="stage">
       <svg class="wiring" id="wiring" aria-hidden="true"><g id="routes"></g><g id="particles"></g></svg>
       <div class="source-pair engineering" id="sources" aria-label="两类记忆来源">
-        <button class="source source-app" id="source-app" data-detail="sources"><span>其他来源的用户记忆</span><small>应用画像 · 行为记录</small></button>
-        <button class="source source-text" id="source-text" data-detail="sources"><span>来自对话的个性化记忆</span><small>隐式偏好 · 经历与需求</small></button>
+        <button class="source source-app" id="source-app" data-detail="sources"><span class="source-caption">应用与服务</span><strong>其他来源的用户记忆</strong><small>应用画像 · 行为记录</small></button>
+        <button class="source source-text" id="source-text" data-detail="sources"><span class="source-caption">用户交互</span><strong>来自对话的个性化记忆</strong><small>隐式偏好 · 经历与需求</small></button>
       </div>
       <div class="legend engineering"><span><i class="line blue"></i>应用事实与行为线索</span><span><i class="line rose"></i>对话中的个性化记忆</span><small id="flow-caption">抽取 · 召回 · 用于任务回复</small></div>
       <section class="conversation" id="conversation" aria-label="CoWork 示例对话">
@@ -43,6 +44,7 @@
       <div class="flow-middle engineering"><span>同一段历史，两种此刻的需要</span></div>
       <!-- The four independent cards are rendered from the reviewed narrative. -->
     </div>
+    </section>
   </main>
   <footer class="page-footer shell"><span>把事情做好，也理解一起做事的人</span><span>CoWork 场景示意 · 研究资料见项目介绍</span></footer>
   <dialog id="detail-dialog" aria-labelledby="detail-title"><button class="dialog-close icon-button" data-close="detail-dialog" aria-label="关闭详情"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button><div id="detail-content"></div></dialog>

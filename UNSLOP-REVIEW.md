@@ -55,3 +55,19 @@ No image-generation prompt was used. The existing live product illustration and 
 - JavaScript syntax and whitespace checks passed. Browser inspection reported no runtime errors.
 
 The generic recommendations to remove glass, replace equal cards or limit the diagram to one color were intentionally adapted to the user's explicit requirements. The visual identity is refined, not replaced.
+
+## Full visual rework · November 2026
+
+The second review found that the neutral palette alone had left the page looking like an administrative form: repeated horizontal rules, equally weighted labels, multiple footer bands per node, a tall conversation and an empty overhead wiring loop.
+
+- Product: An interactive research presentation of a collaborative agent's memory pipeline.
+- Character: Exact, composed, tangible.
+- World: A white work surface, translucent layers, documents and structured records.
+- Moments: The floating conversation window and the original research figures.
+- Signature: Separate application and conversational memory rails, routed through reserved channels.
+
+The user authorized a visual redesign after the earlier polish. The established white material, two semantic colors, central conversation, four surrounding nodes, full conversations, project introductions and quantitative exclusions remain constraints. The product diagram itself provides the main visual; no stock illustration or decorative generated asset is added.
+
+The redesign uses a stronger display heading, a compact scenario document, one shared workflow surface, larger node titles, reduced internal borders, structured memory lists, a tighter conversation layout with adjacent avatars, and clearer routing lanes. Card flips, keyboard controls, original-color research figures and image zoom are retained. Responsive layouts keep the full content at readable sizes.
+
+Verified the redesigned page at desktop, tablet and phone widths, including 320 px. Checked both conversations, front/back node states, all project chapters and figures, image zoom, Escape, and the conversation-only view. Sources wrap fully; body and card content remain within their bounds.
