@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -35,6 +36,26 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+
+      - name: Wait for the Pages artifact to be visible
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..12}; do
+            if artifact_count=$(gh api \
+              "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length'); then
+              if [[ "$artifact_count" -gt 0 ]]; then
+                echo "Pages artifact is ready."
+                exit 0
+              fi
+            fi
+            echo "Waiting for the uploaded artifact (${attempt}/12)."
+            sleep 5
+          done
+          echo "::error::The uploaded Pages artifact is not yet visible to the API."
+          exit 1
 
       - name: Deploy website
         id: deployment
