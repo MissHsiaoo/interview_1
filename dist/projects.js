@@ -2,11 +2,11 @@
 window.COWORK.projects = {
   "alps": {
     "name": "AlpsBench",
-    "eyebrow": "真实对话 · 隐式记忆",
+    "eyebrow": "记忆抽取 · 用户没直说的偏好",
     "title": "AlpsBench: An LLM Personalization Benchmark for Real-Dialogue Memorization and Preference Alignment",
     "paper": "AlpsBench: An LLM Personalization Benchmark for Real-Dialogue Memorization and Preference Alignment",
     "meta": "SIGIR 2026 · 真实对话中的记忆与偏好对齐",
-    "lead": "把“记住了多少”拆成可检查的环节：抽取得对不对、召回准不准，最后有没有改善这个人的回答。",
+    "lead": "AlpsBench 用真实对话比较两类表达。以 GPT-5.2 为例，直接陈述的记忆抽取召回率为 0.70，换成间接表达后降至 0.12。",
     "sources": [
       [
         "论文 · SIGIR 2026",
@@ -24,25 +24,125 @@ window.COWORK.projects = {
     "chapters": [
       {
         "name": "研究问题",
-        "html": "<section class=\"research-unit\"><div class=\"research-copy\"><p class=\"section-label\">真实对话与合成数据</p><h3>真实用户很少直接报出自己的偏好</h3><p>“我喜欢科幻小说”和“附近有没有专卖科幻小说的书店”，都包含个性化线索，表达方式却不同。AlpsBench 从真实长期对话出发，检查模型能否识别这些间接表达。</p><p>这也解释了 CoWork 的难点：“一页就够”要与“会前还得带新人”一起理解，不能孤立记成永久偏好。</p><div class=\"stat-row\"><div><strong>2,500</strong><span>真实长期交互序列</span></div><div><strong>6–249</strong><span>每个序列的对话轮次</span></div></div></div><figure class=\"research-figure \"><button class=\"figure-open\" data-figure=\"./assets/research/alps-real-dialogue.png\" data-figure-title=\"真实表达与合成表达的差别\" data-figure-caption=\"语言分布与显式 / 隐式表达。\" data-figure-source=\"https://arxiv.org/abs/2603.26680\" aria-label=\"放大查看：真实表达与合成表达的差别\" aria-haspopup=\"dialog\"><img src=\"./assets/research/alps-real-dialogue.png\" alt=\"真实表达与合成表达的差别\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>真实表达与合成表达的差别</b><span>语言分布与显式 / 隐式表达。</span><a href=\"https://arxiv.org/abs/2603.26680\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section>"
+        "sections": [
+          {
+            "label": "从一句追问看隐式偏好",
+            "heading": "领导没有说“我喜欢先听建议”",
+            "paragraphs": [
+              "小林只是复述了一段经历。听完汇报，领导还在追问建议。这给了 CoWork 一个线索，下次向同一位领导汇报时，可以先写小林的判断。",
+              "真实聊天里，偏好常藏在提问和经历里。AlpsBench 用真实的多轮对话，检验模型能否找出这些线索，分清原话和推断。"
+            ],
+            "stats": [
+              [
+                "2,500",
+                "组真实长期对话"
+              ],
+              [
+                "6–249",
+                "每组对话的轮数"
+              ]
+            ],
+            "figure": {
+              "src": "./assets/research/alps-real-dialogue.png",
+              "source": "https://arxiv.org/abs/2603.26680",
+              "title": "真实对话和合成对话里，偏好怎么说出来？",
+              "caption": "比较两类对话的措辞，以及直接陈述和间接表达的分布。"
+            }
+          }
+        ]
       },
       {
-        "name": "数据与方法",
-        "html": "<section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">数据构建</p><h3>从真实对话到可核验的记忆</h3><p>筛选 WildChat 长期交互，提取并筛选显式事实与隐式偏好，再构建任务，最后进行人工核验。记忆保留类型、类别、内容与置信度。</p></div><figure class=\"research-figure \"><button class=\"figure-open\" data-figure=\"./assets/alps-pipeline.png\" data-figure-title=\"AlpsBench 数据构建流程\" data-figure-caption=\"真实对话收集、记忆筛选、任务构建与人工核验。\" data-figure-source=\"https://arxiv.org/abs/2603.26680\" aria-label=\"放大查看：AlpsBench 数据构建流程\" aria-haspopup=\"dialog\"><img src=\"./assets/alps-pipeline.png\" alt=\"AlpsBench 数据构建流程\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>AlpsBench 数据构建流程</b><span>真实对话收集、记忆筛选、任务构建与人工核验。</span><a href=\"https://arxiv.org/abs/2603.26680\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section><section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">任务设计</p><h3>四项评测，分别诊断记忆链路</h3><p>提取检查记得对不对；更新检查新旧信息如何处理；检索检查干扰下能否找准；利用检查画像、偏好、虚实、约束与情感智能。</p></div><figure class=\"research-figure \"><button class=\"figure-open\" data-figure=\"./assets/research/alps-tasks.png\" data-figure-title=\"AlpsBench 四类评测任务\" data-figure-caption=\"论文任务总览；各环节有独立输入、输出与评测目标。\" data-figure-source=\"https://arxiv.org/abs/2603.26680\" aria-label=\"放大查看：AlpsBench 四类评测任务\" aria-haspopup=\"dialog\"><img src=\"./assets/research/alps-tasks.png\" alt=\"AlpsBench 四类评测任务\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>AlpsBench 四类评测任务</b><span>论文任务总览；各环节有独立输入、输出与评测目标。</span><a href=\"https://arxiv.org/abs/2603.26680\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section>"
+        "name": "评测构造",
+        "sections": [
+          {
+            "label": "整理对话",
+            "heading": "先找到原话，再决定能记到哪一步",
+            "paragraphs": [
+              "从 WildChat 筛出长期对话，提取用户直接说出的事实和需要推断的偏好。为候选记忆标注类型、内容和置信度，筛选后构造评测任务，再由人工核验。",
+              "拿小林的原话做例子。只截取“一页就好”，容易把临时需求当成长期偏好。保留“明早还得带新人”，才知道这句话适用多久。"
+            ],
+            "figure": {
+              "src": "./assets/alps-pipeline.png",
+              "source": "https://arxiv.org/abs/2603.26680",
+              "wide": true,
+              "title": "AlpsBench 如何构建评测数据",
+              "caption": "从真实对话中筛选候选记忆，构造任务并人工核验。"
+            }
+          },
+          {
+            "label": "拆开评测",
+            "heading": "回答不合适，究竟是哪一步出了错？",
+            "paragraphs": [
+              "抽取看模型最初记下了什么。更新看用户改口后，模型是否还在沿用旧信息。检索看它能否从干扰项中找回需要的记忆。最后检查这些记忆有没有改变回答。",
+              "如果 CoWork 以后每次都把报告压到一页，可能一开始就记错了偏好，也可能记对了限制，却在别的场合用错了。分开测试，才能定位原因。"
+            ],
+            "figure": {
+              "src": "./assets/research/alps-tasks.png",
+              "source": "https://arxiv.org/abs/2603.26680",
+              "wide": true,
+              "title": "抽取、更新、检索与使用",
+              "caption": "每项任务都有独立的输入和评测目标，可以比较同一模型在不同环节的表现。"
+            }
+          }
+        ]
       },
       {
-        "name": "发现与启示",
-        "html": "<section class=\"research-unit\"><div class=\"research-copy\"><p class=\"section-label\">隐式记忆抽取</p><h3>间接表达，比直接陈述更难提取</h3><p>图中每一对点对应同一模型：红色为间接表达，蓝色为直接表达。两者之间的差距说明：只评测用户直接陈述偏好的情况，无法充分检验模型识别隐含偏好的能力。真实对话里的偏好，往往藏在问题、经历和临时要求中。</p></div><figure class=\"research-figure \"><button class=\"figure-open\" data-figure=\"./assets/research/alps-extraction.png\" data-figure-title=\"直接与间接信息的抽取召回率\" data-figure-caption=\"横轴为召回率（0–1）。\" data-figure-source=\"https://arxiv.org/abs/2603.26680\" aria-label=\"放大查看：直接与间接信息的抽取召回率\" aria-haspopup=\"dialog\"><img src=\"./assets/research/alps-extraction.png\" alt=\"直接与间接信息的抽取召回率\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>直接与间接信息的抽取召回率</b><span>横轴为召回率（0–1）。</span><a href=\"https://arxiv.org/abs/2603.26680\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section><section class=\"research-unit\"><div class=\"research-copy\"><p class=\"section-label\">检索干扰</p><h3>候选记忆越多，检索更容易受到干扰</h3><p>热力图同时展示模型差异与干扰项数量。对 CoWork 来说，历史多不代表相关信息就更容易被选中。</p></div><figure class=\"research-figure \"><button class=\"figure-open\" data-figure=\"./assets/research/alps-retrieval.png\" data-figure-title=\"干扰记忆数量与检索表现\" data-figure-caption=\"论文 Figure 7：不同干扰规模下的检索分数。\" data-figure-source=\"https://arxiv.org/abs/2603.26680\" aria-label=\"放大查看：干扰记忆数量与检索表现\" aria-haspopup=\"dialog\"><img src=\"./assets/research/alps-retrieval.png\" alt=\"干扰记忆数量与检索表现\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>干扰记忆数量与检索表现</b><span>论文 Figure 7：不同干扰规模下的检索分数。</span><a href=\"https://arxiv.org/abs/2603.26680\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section><section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">记忆使用</p><h3>召回改善，不自动等于回应更贴切</h3><p>使用效果要分别看画像、偏好遵循、虚实区分、约束遵循和情感智能。表中不同维度的变化，并不总是同步。</p></div><figure class=\"research-figure \"><button class=\"figure-open\" data-figure=\"./assets/research/alps-utilization.png\" data-figure-title=\"记忆系统的多维利用表现\" data-figure-caption=\"PA / PF / VRA / CF 与 EI 使用不同评测口径。\" data-figure-source=\"https://arxiv.org/abs/2603.26680\" aria-label=\"放大查看：记忆系统的多维利用表现\" aria-haspopup=\"dialog\"><img src=\"./assets/research/alps-utilization.png\" alt=\"记忆系统的多维利用表现\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>记忆系统的多维利用表现</b><span>PA / PF / VRA / CF 与 EI 使用不同评测口径。</span><a href=\"https://arxiv.org/abs/2603.26680\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section>"
+        "name": "实验发现",
+        "sections": [
+          {
+            "label": "记忆抽取",
+            "heading": "换成间接表达，模型漏掉了更多线索",
+            "paragraphs": [
+              "图中每行代表同一个模型。以 GPT-5.2 为例，用户直接说出信息时，抽取召回率为 0.70。换成间接表达后，召回率降到 0.12。",
+              "如果只测“领导喜欢听建议”这样的明示句，就看不出模型能否读懂“领导最后又问我建议怎么做”。"
+            ],
+            "figure": {
+              "src": "./assets/research/alps-extraction.png",
+              "source": "https://arxiv.org/abs/2603.26680",
+              "title": "同一模型在两种表达下的抽取召回率",
+              "caption": "蓝点代表直接陈述，红点代表间接表达。两点越远，两类表达的差距越大。"
+            }
+          },
+          {
+            "label": "记忆检索",
+            "heading": "历史越长，越要能排除干扰",
+            "paragraphs": [
+              "把另一批无关记忆混进候选集，再让模型寻找同一条信息。干扰项从 100 条增至 1,000 条时，图中各方法的检索得分都有不同程度的下降。",
+              "换到小林的场景，系统要从许多份旧稿里找出那次会后的几句话。"
+            ],
+            "figure": {
+              "src": "./assets/research/alps-retrieval.png",
+              "source": "https://arxiv.org/abs/2603.26680",
+              "title": "增加干扰记忆后的检索表现",
+              "caption": "从左向右看同一行，颜色和分数显示该方法受干扰的程度。"
+            }
+          },
+          {
+            "label": "记忆使用",
+            "heading": "找到了“一页”，下次还要照做吗？",
+            "paragraphs": [
+              "要回答好这个问题，模型既得记得“一页”，也得记得当时为什么只要一页。下次有充足时间，小林可能需要完整报告。",
+              "AlpsBench 分开评估画像理解、偏好遵循、虚实区分、约束遵循和情感智能。同一系统在这些维度上的表现可能差异很大。"
+            ],
+            "figure": {
+              "src": "./assets/research/alps-utilization.png",
+              "source": "https://arxiv.org/abs/2603.26680",
+              "wide": true,
+              "title": "记忆系统在不同使用任务中的表现",
+              "caption": "每列对应一种能力。各列采用不同评分方式，适合在同一列内比较。"
+            }
+          }
+        ]
       }
     ]
   },
   "root": {
     "name": "RootMem / IMLogic",
-    "eyebrow": "语义相关与逻辑相关",
+    "eyebrow": "记忆召回 · 从语义相似到逻辑相关",
     "title": "Towards Root Memory: Benchmarking and Enhancing Implicit Logical Memory Retrieval for Personalized LLMs",
     "paper": "Towards Root Memory: Benchmarking and Enhancing Implicit Logical Memory Retrieval for Personalized LLMs",
     "meta": "共同作者 · arXiv 预印本 · WWW 2027 在投",
-    "lead": "RootMem 把经历组织为规则与证据；IMLogic 检查系统能否摆脱“主题很像”的干扰，找到并使用真正影响决定的信息。",
+    "lead": "搜“汇报”能找到旧稿，让 CoWork 多问一句的却是上次会后的私聊。RootMem 把这类经历提炼成规则，在 IMLogic 记忆级选择题上比最强检索基线高 11.82 个百分点。",
     "sources": [
       [
         "论文 · arXiv v2",
@@ -56,48 +156,227 @@ window.COWORK.projects = {
     "chapters": [
       {
         "name": "研究问题",
-        "html": "<section class=\"research-unit\"><div class=\"research-copy\"><p class=\"section-label\">语义与逻辑相关性</p><h3>喜欢鱼缸，也可能不适合敞口鱼缸</h3><p>图中的用户喜欢热带鱼与敞口鱼缸；另一段历史里，他刚领养了一只爱攀爬、扑小动物的猫。后者与“鱼缸”的措辞不近，却会改变选择。</p><p>这就是语义偏转：检索命中了偏好，却忽略了逻辑关键约束。CoWork 中，旧稿提供格式，“粗估被说成承诺”的经历提醒核验表达。</p></div><figure class=\"research-figure portrait\"><button class=\"figure-open\" data-figure=\"./assets/research/root-case.png\" data-figure-title=\"语义相近的偏好与逻辑关键的约束\" data-figure-caption=\"论文案例：从鱼缸偏好联想到猫带来的安全约束。\" data-figure-source=\"https://arxiv.org/abs/2606.23283\" aria-label=\"放大查看：语义相近的偏好与逻辑关键的约束\" aria-haspopup=\"dialog\"><img src=\"./assets/research/root-case.png\" alt=\"语义相近的偏好与逻辑关键的约束\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>语义相近的偏好与逻辑关键的约束</b><span>论文案例：从鱼缸偏好联想到猫带来的安全约束。</span><a href=\"https://arxiv.org/abs/2606.23283\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section>"
+        "sections": [
+          {
+            "label": "论文案例",
+            "heading": "买鱼缸时，为什么要想起那只猫？",
+            "paragraphs": [
+              "用户喜欢热带鱼和敞口鱼缸。只看这条偏好，推荐敞口款很合理。可用户还养了一只爱爬高、会扑小动物的猫。知道这件事后，带盖的鱼缸更合适。",
+              "“鱼缸”和“热带鱼”在语义上接近。“猫会扑小动物”在逻辑上影响选择。只按语义相似度排序，关键证据可能排不到前面。"
+            ],
+            "figure": {
+              "src": "./assets/research/root-case.png",
+              "source": "https://arxiv.org/abs/2606.23283",
+              "portrait": true,
+              "title": "相似的偏好和改变选择的事实",
+              "caption": "两种检索方式面对同一个问题。找回养猫的经历后，推荐从敞口鱼缸改成带盖鱼缸。"
+            }
+          }
+        ]
       },
       {
-        "name": "方法与评测设计",
-        "html": "<section class=\"research-unit\"><div class=\"research-copy\"><p class=\"section-label\">根记忆 · 规则与证据</p><h3>把经历整理成有依据、可复用的决策规则</h3><p>构建器从历史记忆提炼规则，并保留个性化证据；路由器根据当前问题激活适用单元；激活结果与语义检索一起参与回答。</p><p>规则说明“什么时候、怎样使用”；证据说明“为什么这样做”。这使逻辑关联成为可以维护和选择的记忆结构。</p></div><figure class=\"research-figure \"><button class=\"figure-open\" data-figure=\"./assets/rootmem-framework.png\" data-figure-title=\"RootMem 构建与路由框架\" data-figure-caption=\"论文方法图：离线构建根记忆，在线按问题激活，与语义检索协同。\" data-figure-source=\"https://arxiv.org/abs/2606.23283\" aria-label=\"放大查看：RootMem 构建与路由框架\" aria-haspopup=\"dialog\"><img src=\"./assets/rootmem-framework.png\" alt=\"RootMem 构建与路由框架\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>RootMem 构建与路由框架</b><span>论文方法图：离线构建根记忆，在线按问题激活，与语义检索协同。</span><a href=\"https://arxiv.org/abs/2606.23283\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section><div class=\"figure-note\"><b>回到 CoWork：</b>“对外表达估计时标明不确定性”保留原话与适用范围；不能把一次经历泛化为对用户能力的永久判断。</div><section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">基准设计</p><h3>不仅看答对率，还区分为什么答错</h3><p>IMLogic 在问题、语义记忆与逻辑记忆之间构造区分，诊断偏好陷阱、幻觉陷阱和通用回答陷阱。约 15,000 条记忆、2,216 道问答。</p></div><figure class=\"research-figure\"><button class=\"figure-open\" data-figure=\"./assets/research/imlogic-evaluation.png\" data-figure-title=\"IMLogic 检索与回答评测流程\" data-figure-caption=\"论文评测图：语义相关记忆、逻辑关键记忆与四种回答结果。\" data-figure-source=\"https://arxiv.org/abs/2606.23283\" aria-label=\"放大查看：IMLogic 检索与回答评测流程\" aria-haspopup=\"dialog\"><img src=\"./assets/research/imlogic-evaluation.png\" alt=\"IMLogic 检索与回答评测流程\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\" /><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\" /></svg>查看大图</span></button><figcaption><b>IMLogic 检索与回答评测流程</b><span>论文评测图：语义相关记忆、逻辑关键记忆与四种回答结果。</span><a href=\"https://arxiv.org/abs/2606.23283\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section>"
+        "name": "方法与评测",
+        "sections": [
+          {
+            "label": "RootMem · 找回可复用的经验",
+            "heading": "把上次的教训，变成下次能用的判断",
+            "paragraphs": [
+              "离线整理历史时，RootMem 从经历中提炼一条有适用条件的规则，并保留支持它的原始证据。用户再提问时，路由器选择适用的规则，与语义检索的结果一起交给模型。",
+              "例如，小林再次对外报工期时，要说明估算依据和未确认的部分。上次的原话解释了为什么要这样做，也限定了哪些场合可以用。"
+            ],
+            "figure": {
+              "src": "./assets/rootmem-framework.png",
+              "source": "https://arxiv.org/abs/2606.23283",
+              "title": "RootMem 如何构建和选择记忆",
+              "caption": "左侧把经历整理成规则和证据，在线检索时按当前问题选择。"
+            }
+          },
+          {
+            "label": "IMLogic · 检验记忆是否改变答案",
+            "heading": "给模型一条很像的线索，再给一条关键线索",
+            "paragraphs": [
+              "IMLogic 在约 15,000 条记忆和 2,216 道问答中，区分主题相似的记忆与会改变决策的记忆。先检查系统找回了哪条，再看回答是否真的采用它。",
+              "以鱼缸为例，推荐敞口款可能是只顾偏好。编造购买记录属于虚构事实。只讲鱼缸的通用知识，则没有用到这位用户的经历。"
+            ],
+            "figure": {
+              "src": "./assets/research/imlogic-evaluation.png",
+              "source": "https://arxiv.org/abs/2606.23283",
+              "wide": true,
+              "title": "从检索结果追溯答错原因",
+              "caption": "沿着“问题、候选记忆、回答”查看模型在哪一步忽略了养猫这条信息。"
+            }
+          }
+        ]
       },
       {
         "name": "实验结果",
-        "html": "<section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">记忆级结果</p><h3>RootMem 将准确率提高到 55.23%</h3><p>最强检索基线为 43.41%，提高 11.82 个百分点，相对提升 27.23%。该结果来自记忆级选择题评测，不是线上任务完成率。</p></div><figure class=\"research-figure\"><button class=\"figure-open\" data-figure=\"./assets/research/root-results.png\" data-figure-title=\"记忆级 MCQ：准确率、陷阱率与时延\" data-figure-caption=\"保留原始方法名与评测口径。\" data-figure-source=\"https://arxiv.org/abs/2606.23283\" aria-label=\"放大查看：记忆级 MCQ：准确率、陷阱率与时延\" aria-haspopup=\"dialog\"><img src=\"./assets/research/root-results.png\" alt=\"记忆级 MCQ：准确率、陷阱率与时延\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\" /><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\" /></svg>查看大图</span></button><figcaption><b>记忆级 MCQ：准确率、陷阱率与时延</b><span>保留原始方法名与评测口径。</span><a href=\"https://arxiv.org/abs/2606.23283\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section><section class=\"research-unit\"><div class=\"research-copy\"><p class=\"section-label\">消融分析</p><h3>规则、证据与路由分别贡献了什么？</h3><p>分别移除路由、执行规则或逻辑证据后，准确率均下降。图中 Δ 使用百分点，帮助判断各组件的作用。</p></div><figure class=\"research-figure\"><button class=\"figure-open\" data-figure=\"./assets/research/root-ablation.png\" data-figure-title=\"RootMem 组件消融实验\" data-figure-caption=\"论文 Figure 6：同一评测设置下比较组件移除的影响。\" data-figure-source=\"https://arxiv.org/abs/2606.23283\" aria-label=\"放大查看：RootMem 组件消融实验\" aria-haspopup=\"dialog\"><img src=\"./assets/research/root-ablation.png\" alt=\"RootMem 组件消融实验\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\" /><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\" /></svg>查看大图</span></button><figcaption><b>RootMem 组件消融实验</b><span>论文 Figure 6：同一评测设置下比较组件移除的影响。</span><a href=\"https://arxiv.org/abs/2606.23283\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section><section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">系统集成</p><h3>同样的结构，也能补充现有记忆系统</h3><p>接入 MemOS、LightMem 与 EverMemOS 后，准确率平均相对提升 26.36%。这里是对话级 MCQ，与上方记忆级设置分开看。</p></div><figure class=\"research-figure\"><button class=\"figure-open\" data-figure=\"./assets/research/root-systems.png\" data-figure-title=\"接入现有记忆系统后的对话级结果\" data-figure-caption=\"集成实验：括号为对应系统的相对变化。\" data-figure-source=\"https://arxiv.org/abs/2606.23283\" aria-label=\"放大查看：接入现有记忆系统后的对话级结果\" aria-haspopup=\"dialog\"><img src=\"./assets/research/root-systems.png\" alt=\"接入现有记忆系统后的对话级结果\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\" /><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\" /></svg>查看大图</span></button><figcaption><b>接入现有记忆系统后的对话级结果</b><span>集成实验：括号为对应系统的相对变化。</span><a href=\"https://arxiv.org/abs/2606.23283\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section>"
+        "sections": [
+          {
+            "label": "记忆级选择题",
+            "heading": "RootMem 比最强检索基线高 11.82 个百分点",
+            "paragraphs": [
+              "在 IMLogic 的记忆级选择题上，查询改写加重排的准确率为 43.41%，RootMem 达到 55.23%，相对提升 27.23%。",
+              "时间开销也值得一起看。论文按每位用户统计，前者总耗时为 1,762.14 秒，RootMem 连同离线整理共用 654.53 秒。单次对话的等待时间需要另行测量。"
+            ],
+            "figure": {
+              "src": "./assets/research/root-results.png",
+              "source": "https://arxiv.org/abs/2606.23283",
+              "wide": true,
+              "title": "记忆级选择题的准确率和耗时",
+              "caption": "表中 Acc. 表示准确率，Total 汇总每位用户在该评测中的耗时。"
+            }
+          },
+          {
+            "label": "消融实验",
+            "heading": "记住规则，还得知道何时调用",
+            "paragraphs": [
+              "拿掉负责选择规则的路由器，准确率下降 4.33 个百分点。拿掉执行规则，下降 4.28 个百分点。拿掉支持规则的证据，也会下降 1.89 个百分点。",
+              "这三个环节分别回答了“什么时候用”“怎么用”和“凭什么用”。"
+            ],
+            "figure": {
+              "src": "./assets/research/root-ablation.png",
+              "source": "https://arxiv.org/abs/2606.23283",
+              "title": "移除各组件后，准确率有什么变化？",
+              "caption": "横条为准确率。右侧数字表示相对完整 RootMem 的百分点变化。"
+            }
+          },
+          {
+            "label": "已有系统上的验证",
+            "heading": "把逻辑检索接到已有记忆系统里",
+            "paragraphs": [
+              "研究分别把 RootMem 接入 MemOS、LightMem 和 EverMemOS，在对话级选择题上比较接入前后的表现。三个系统的准确率平均相对提升 26.36%。",
+              "这里从对话历史开始评测。上方记忆级实验直接提供记忆条目，两组结果各自与对应基线比较。"
+            ],
+            "figure": {
+              "src": "./assets/research/root-systems.png",
+              "source": "https://arxiv.org/abs/2606.23283",
+              "wide": true,
+              "title": "三个记忆系统接入 RootMem 后的变化",
+              "caption": "同一系统前后两行配对阅读，括号内为相对变化。"
+            }
+          }
+        ]
       }
     ]
   },
   "xiaoyi": {
     "name": "小艺 · 个性化记忆使用",
-    "eyebrow": "华为 · 个性化记忆使用",
-    "title": "个性化大模型记忆使用 · 多目标奖励与选择性后训练",
+    "eyebrow": "任务回复 · 哪些记忆该用，哪些话该省",
+    "title": "小艺如何学会恰当地使用记忆",
     "paper": "个性化大模型记忆使用 · 多目标奖励与选择性后训练",
-    "meta": "华为 · 小艺记忆功能研发实习生",
-    "lead": "围绕记忆准确性、个性化适度性、任务质量与情绪回应，建立评测、数据和训练闭环。GRPO 提升整体质量，选择性 OPSD 把纠正信号落到具体问题片段。",
+    "meta": "华为 2012 实验室 · 小艺记忆功能研发实习生",
+    "lead": "小林的经历应该提醒助手核对工期，写进对外汇报却会让小林难堪。我参与设计评测和奖励，结合 GRPO 与选择性 OPSD，训练模型判断哪些记忆有用、哪些细节该省去。",
     "sources": [],
     "chapters": [
       {
         "name": "评测构造",
-        "html": "<section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">评测题目构造</p><h3>围绕记忆的作用与边界设计场景</h3><p>先选择场景与种子，明确题目要考查的行为：融合多项约束、辨别过时信息与主体归属，结合情境理解情绪和需求，抑制无关引用与不当披露，同时保持推理、规划和表达质量。</p><p>由 DeepSeek 生成评测题目，经过程序校验与语义审计，再根据反馈修正。这样，题目能检验记忆是否改变了回答中的判断，也能检验模型是否知道哪些信息不该使用。</p></div><figure class=\"research-figure\"><button class=\"figure-open\" data-figure=\"./assets/huawei/evaluation.svg\" data-figure-title=\"记忆使用评测的构造与评分\" data-figure-caption=\"场景与种子形成题目，经校验、审计和反馈修正后，使用统一标准评价模型回复。\" aria-label=\"放大查看：记忆使用评测的构造与评分\" aria-haspopup=\"dialog\"><img src=\"./assets/huawei/evaluation.svg\" alt=\"记忆使用评测的构造与评分\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\" /><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\" /></svg>查看大图</span></button><figcaption><b>记忆使用评测的构造与评分</b><span>场景与种子形成题目，经校验、审计和反馈修正后，使用统一标准评价模型回复。</span></figcaption></figure></section><section class=\"research-unit\"><div class=\"research-copy\"><p class=\"section-label\">回复评测与训练目标</p><h3>统一评分标准，定位记忆使用中的具体问题</h3><p>评测沿用小艺的回复质量标准，由 LLM-as-a-Judge 给出分项评分与判分理由。评价覆盖用户体验、意图与记忆准确性、表达交互，以及情感和社会边界；既考察整体质量，也检查明显短板。</p><p>训练时，将优化目标组织为任务质量、记忆使用、情商表现与个性化克制，分别识别任务没完成、记忆误用、情绪回应不当和过度个性化。我参与评测与奖励体系构建，将这些问题转化为训练反馈。</p></div><figure class=\"research-figure\"><button class=\"figure-open\" data-figure=\"./assets/huawei/objectives.svg\" data-figure-title=\"个性化记忆使用的训练目标\" data-figure-caption=\"任务质量、记忆使用、情商表现与个性化克制共同参与奖励设计。\" aria-label=\"放大查看：个性化记忆使用的训练目标\" aria-haspopup=\"dialog\"><img src=\"./assets/huawei/objectives.svg\" alt=\"个性化记忆使用的训练目标\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\" /><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\" /></svg>查看大图</span></button><figcaption><b>个性化记忆使用的训练目标</b><span>任务质量、记忆使用、情商表现与个性化克制共同参与奖励设计。</span></figcaption></figure></section>"
+        "sections": [
+          {
+            "label": "构造评测题",
+            "heading": "让一道题同时考出“该用”和“不该说”",
+            "paragraphs": [
+              "我参与设计记忆使用评测。先选场景和种子样例，写清要检验的行为，例如分清偏好属于谁、判断信息是否过期、识别哪些私人信息不该出现在对外文本里。",
+              "再由 DeepSeek 生成问题与配套记忆。程序检查格式，语义审计检查题意、记忆和预期行为能否对上。有歧义的题目按反馈改写，再次审核。",
+              "以小林的汇报为例，可以同时放入“领导想听建议”和“小林上次被问住”两条记忆。前者影响草稿内容，后者只提醒助手核对依据。"
+            ],
+            "figure": {
+              "src": "./assets/huawei/evaluation.svg",
+              "wide": true,
+              "title": "从场景和样例构造可评分的题目",
+              "caption": "先确定模型应做出的判断，再生成题目、校验内容，最后用统一标准评价回复。"
+            }
+          },
+          {
+            "label": "评分与奖励",
+            "heading": "一份有用的草稿，也可能泄露隐私",
+            "paragraphs": [
+              "评审模型按统一标准给出分项评分和理由。小林的稿子是否可用？估算有没有被写成承诺？助手有没有照顾到小林的担心？有没有把私下说过的话写给领导看？",
+              "我参与把这些判断整理成任务质量、记忆使用、情绪回应和个性化克制几个训练目标。分开看每项表现，才能发现文笔流畅的回答里也有记忆误用。"
+            ],
+            "figure": {
+              "src": "./assets/huawei/objectives.svg",
+              "title": "怎样判断模型有没有用好记忆",
+              "caption": "评审既检查回答完成了什么，也检查它额外说了什么。"
+            }
+          }
+        ]
       },
       {
         "name": "训练方法",
-        "html": "<section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">训练数据 · 失败机制驱动</p><h3>换一个场景，保留真正需要判断的关系</h3><p>从基模失败样本、评测薄弱环节和候选回复对比中提炼失败机制，再改写人物与情境，保留时效、主体归属和隐私边界等决策关系。</p><p>经过结构校验、语义审计与反馈修复，保留适合训练的样本。模型看到问题与记忆；记忆角色、预期行为等标签仅用于监督和评判。</p></div><figure class=\"research-figure\"><button class=\"figure-open\" data-figure=\"./assets/huawei/data.svg\" data-figure-title=\"训练数据构建与质量控制\" data-figure-caption=\"保留问题与记忆之间的决策关系，通过审计与修复控制数据质量。\" aria-label=\"放大查看：训练数据构建与质量控制\" aria-haspopup=\"dialog\"><img src=\"./assets/huawei/data.svg\" alt=\"训练数据构建与质量控制\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>训练数据构建与质量控制</b><span>保留问题与记忆之间的决策关系，通过审计与修复控制数据质量。</span></figcaption></figure></section><section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">GRPO · 整体优化</p><h3>让同组回答在多项目标上共同比较</h3><p>基于当前问题与用户记忆生成多样候选回答，综合任务质量、记忆使用、情商表现与个性化克制，形成整体奖励。</p><p>根据组内相对表现优化策略，让有效使用记忆、尊重边界的回答获得更好的训练信号。它提供整体优化方向，具体问题片段由选择性纠正处理。</p></div><figure class=\"research-figure\"><button class=\"figure-open\" data-figure=\"./assets/huawei/grpo.svg\" data-figure-title=\"同题候选、多目标奖励与策略更新\" data-figure-caption=\"情商奖励结合共鸣、表达与接收；综合奖励关注回复的整体质量。\" aria-label=\"放大查看：同题候选、多目标奖励与策略更新\" aria-haspopup=\"dialog\"><img src=\"./assets/huawei/grpo.svg\" alt=\"同题候选、多目标奖励与策略更新\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>同题候选、多目标奖励与策略更新</b><span>情商奖励结合共鸣、表达与接收；综合奖励关注回复的整体质量。</span></figcaption></figure></section><section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">选择性 OPSD · 局部纠正</p><h3>保留有用的部分，纠正多说的内容</h3><p>在同题候选中，选择其他能力基本合格、但过度个性化较明显的回答 A，以及克制性更好且其他能力不退化的参考 B。Critic 定位 A 中需删除或泛化的片段，并纳入必要的前置语境。</p><p>冻结教师接收原输入、参考 B 与 A 的前缀；学生接收原输入与相同前缀。只在选中区域比较师生词元分布、更新学生。局部纠正聚焦无关引用和过度披露，GRPO 继续提供整体优化信号。</p></div><figure class=\"research-figure\"><button class=\"figure-open\" data-figure=\"./assets/huawei/opsd.svg\" data-figure-title=\"选择回答、定位片段、实施局部纠正\" data-figure-caption=\"纠正信号落到具体问题区域，保留回答中已经合理的内容。\" aria-label=\"放大查看：选择回答、定位片段、实施局部纠正\" aria-haspopup=\"dialog\"><img src=\"./assets/huawei/opsd.svg\" alt=\"选择回答、定位片段、实施局部纠正\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>选择回答、定位片段、实施局部纠正</b><span>纠正信号落到具体问题区域，保留回答中已经合理的内容。</span></figcaption></figure></section>"
+        "sections": [
+          {
+            "label": "构建训练样本",
+            "heading": "换掉故事，保留同一种错误",
+            "paragraphs": [
+              "从基础模型的错误回答、薄弱的评测项目和同题回复的差异中找出反复出现的问题。比如模型容易把领导的偏好记到下属身上。换一组人物和任务，仍然可以考查“偏好属于谁”。",
+              "新样本经过结构校验、语义审计和反馈修正。作答时模型只能看到问题和记忆。哪条信息该用、该怎样用，留给训练和评审环节。"
+            ],
+            "figure": {
+              "src": "./assets/huawei/data.svg",
+              "wide": true,
+              "title": "从错误回答构建新的练习题",
+              "caption": "改写人物和任务，保留需要辨别的归属、时效和隐私关系。"
+            }
+          },
+          {
+            "label": "GRPO · 比较整段回答",
+            "heading": "同一道题，哪份回答更值得学？",
+            "paragraphs": [
+              "给模型相同的问题和用户记忆，让它写出不同版本。一份漏掉工期依据，一份说出了小林的难堪，还有一份写清依据又保护了隐私。",
+              "综合不同目标的评分后，GRPO 比较同组回答的相对表现，训练模型更倾向于生成整体表现好的版本。"
+            ],
+            "figure": {
+              "src": "./assets/huawei/grpo.svg",
+              "wide": true,
+              "title": "从同题回答的差异中学习",
+              "caption": "某项得分过低会拉低综合奖励，避免流畅的表达掩盖隐私问题。"
+            }
+          },
+          {
+            "label": "选择性 OPSD · 纠正局部表达",
+            "heading": "只改那句多说的话",
+            "paragraphs": [
+              "如果回答整体可用，只有“因为上次你没答上来”这句不妥，就从同题回复中选出一份更克制、其他方面也合格的参考答案。评审模型标出要删改的片段及必要的前文。",
+              "教师模型能看到参考答案，学生模型只能看到原输入和相同的回答前文。训练时只在选中的位置比较两者对下一个词元的预测，更新学生模型。"
+            ],
+            "figure": {
+              "src": "./assets/huawei/opsd.svg",
+              "wide": true,
+              "title": "选出参考回答，定位并纠正有问题的片段",
+              "caption": "GRPO 引导整段回复的质量，选择性 OPSD 针对不必要的引用和披露提供更细的训练信号。"
+            }
+          }
+        ]
       },
       {
         "name": "使用案例",
-        "html": "<section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">真实案例 · 让记忆改变建议</p><h3>养狗建议，能否接上用户的工作安排？</h3><p>面对新手养狗的问题，对照模型给出固定喂食、散步时间的通用建议。训练后模型结合用户的居家办公安排，区分不同工作日的照护需求。</p><p>记忆的作用体现为建议更贴合用户的实际生活。回到 CoWork，这也是我关注的使用方式：让相关经历改变判断、计划与表达，同时把无关的私人信息留在适当的边界内。</p></div><figure class=\"research-figure\"><button class=\"figure-open\" data-figure=\"./assets/huawei/case.svg\" data-figure-title=\"记忆如何影响实际建议\" data-figure-caption=\"工作安排中的记忆，如何改变养狗建议。\" aria-label=\"放大查看：记忆如何影响实际建议\" aria-haspopup=\"dialog\"><img src=\"./assets/huawei/case.svg\" alt=\"记忆如何影响实际建议\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>记忆如何影响实际建议</b><span>工作安排中的记忆，如何改变养狗建议。</span></figcaption></figure></section>"
+        "sections": [
+          {
+            "label": "小艺案例 · 新手养狗",
+            "heading": "知道用户哪天在家，养狗建议会怎么变？",
+            "paragraphs": [
+              "用户问第一次养狗要注意什么。对照回答建议固定时间喂食、遛狗和玩耍，但用户有时居家办公，有时要去公司。",
+              "训练后的回答把两种工作日分开安排。居家时可以在白天照护，去公司时则要提前安排好早晚遛狗。",
+              "这和小林的汇报有一个共同点。记忆有没有用，看的是它让建议发生了什么变化。"
+            ],
+            "figure": {
+              "src": "./assets/huawei/case.svg",
+              "wide": true,
+              "title": "工作安排如何改变照护计划",
+              "caption": "比较两份建议，看看居家办公这条记忆具体影响了哪项安排。"
+            }
+          }
+        ]
       }
     ]
   },
   "peregrm": {
     "name": "PereGRM · 个性化共情",
-    "eyebrow": "用户画像与共情策略",
+    "eyebrow": "个性化共情 · 什么样的回应对这个人有用",
     "title": "From Empathy to Personalized Empathy: Adapting Empathetic Strategies to Individual Users",
     "paper": "From Empathy to Personalized Empathy: Adapting Empathetic Strategies to Individual Users",
     "meta": "共同作者 · Findings of EMNLP 2026 · 已录用",
-    "lead": "把用户经历与画像带入共情评价，让模型学会为这个人选择支持方式，而不只是输出一段通用安慰。",
+    "lead": "同样担心明天被问住，小林有时想听一句“我在听”，有时想听一道难题。PereGRM 研究怎样把这种差别写进评分标准，再用评分训练模型。",
     "sources": [
       [
         "论文 · ACL Anthology",
@@ -115,15 +394,94 @@ window.COWORK.projects = {
     "chapters": [
       {
         "name": "研究问题",
-        "html": "<section class=\"research-unit\"><div class=\"research-copy\"><p class=\"section-label\">个性化共情</p><h3>相同的失落，不同的人需要不同支持</h3><p>论文图对比了通用安慰与两类个性化策略：偏行动的用户可能需要具体复盘；更需要情绪支持的用户可能更看重理解与接纳。</p><p>在 CoWork 里，历史帮助提出假设，但最新表达决定如何继续。“别再给我列待办”是一条当前边界，不是永久人格标签。</p><div class=\"empathy-selector\" role=\"group\" aria-label=\"比较两种支持需要\"><button data-empathy-choice=\"listen\" aria-pressed=\"true\">此刻只想被倾听</button><button data-empathy-choice=\"practice\" aria-pressed=\"false\">此刻希望解决问题</button></div><div id=\"empathy-example\" class=\"empathy-example\" aria-live=\"polite\"><span class=\"small-label\">用户：“别再给我列待办了。”</span><blockquote>“好，稿子先放着。你想从哪儿聊都行，我听着。”</blockquote><p>评价重点：接住经历，尊重明确边界。</p></div></div><figure class=\"research-figure portrait\"><button class=\"figure-open\" data-figure=\"./assets/research/empathy-case.png\" data-figure-title=\"通用安慰与个性化共情策略\" data-figure-caption=\"论文 Figure 1；图中画像用于解释策略差异，不把用户固定归类。\" data-figure-source=\"https://aclanthology.org/2026.findings-emnlp.2227/\" aria-label=\"放大查看：通用安慰与个性化共情策略\" aria-haspopup=\"dialog\"><img src=\"./assets/research/empathy-case.png\" alt=\"通用安慰与个性化共情策略\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>通用安慰与个性化共情策略</b><span>论文 Figure 1；图中画像用于解释策略差异，不把用户固定归类。</span><a href=\"https://aclanthology.org/2026.findings-emnlp.2227/\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section>"
+        "sections": [
+          {
+            "label": "选择支持方式",
+            "heading": "同一句“我听着”，什么时候还不够？",
+            "paragraphs": [
+              "当小林想把那次尴尬讲完，直接模拟领导提问会带来压力。当小林主动要求演练，只安慰又帮不上忙。",
+              "试着切换小林的请求。经历没有变，合适的回应却变了。"
+            ],
+            "compare": true,
+            "figure": {
+              "src": "./assets/research/empathy-case.png",
+              "source": "https://aclanthology.org/2026.findings-emnlp.2227/",
+              "portrait": true,
+              "title": "不同用户面对相似困境时希望得到的支持",
+              "caption": "论文案例展示了情绪上的理解和行动上的帮助，怎样分别回应不同需要。"
+            }
+          }
+        ]
       },
       {
-        "name": "方法与数据",
-        "html": "<section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">PersonaEmp 数据</p><h3>先从长期历史建立有依据的用户背景</h3><p>数据构建包括历史记忆、用户画像与寻求共情的问题，使研究能够检查回应是否贴合不同用户的经历和支持需求。</p></div><figure class=\"research-figure \"><button class=\"figure-open\" data-figure=\"./assets/research/personaemp-pipeline.png\" data-figure-title=\"PersonaEmp 数据构建流程\" data-figure-caption=\"论文 Figure 2：记忆提取、画像推断与共情问题构建。\" data-figure-source=\"https://aclanthology.org/2026.findings-emnlp.2227/\" aria-label=\"放大查看：PersonaEmp 数据构建流程\" aria-haspopup=\"dialog\"><img src=\"./assets/research/personaemp-pipeline.png\" alt=\"PersonaEmp 数据构建流程\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>PersonaEmp 数据构建流程</b><span>论文 Figure 2：记忆提取、画像推断与共情问题构建。</span><a href=\"https://aclanthology.org/2026.findings-emnlp.2227/\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section><section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">PereGRM 奖励建模</p><h3>为这个人、这次回应生成具体评价准则</h3><p>将用户信息和当前情境纳入 Judge，为情绪理解、表达与被支持者感受生成动态准则，形成细粒度奖励，再用于模型优化。</p></div><figure class=\"research-figure \"><button class=\"figure-open\" data-figure=\"./assets/research/peregrm-framework.png\" data-figure-title=\"PereGRM 动态评价与奖励框架\" data-figure-caption=\"论文 Figure 3；图中分数为论文方法示例，不是 CoWork 演示的评分。\" data-figure-source=\"https://aclanthology.org/2026.findings-emnlp.2227/\" aria-label=\"放大查看：PereGRM 动态评价与奖励框架\" aria-haspopup=\"dialog\"><img src=\"./assets/research/peregrm-framework.png\" alt=\"PereGRM 动态评价与奖励框架\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>PereGRM 动态评价与奖励框架</b><span>论文 Figure 3；图中分数为论文方法示例，不是 CoWork 演示的评分。</span><a href=\"https://aclanthology.org/2026.findings-emnlp.2227/\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section><div class=\"figure-note\"><b>我的参与：</b>协助完成部分模型训练，并参与论文撰写与实验结果整理。</div>"
+        "name": "数据与方法",
+        "sections": [
+          {
+            "label": "PersonaEmp · 构造数据",
+            "heading": "保留这一次求助背后的个人经历",
+            "paragraphs": [
+              "从历史对话提取记忆，依据记忆推断用户画像，再构造寻求支持的问题。这样，同一句“明天怎么办”就有了可以追溯的个人背景。",
+              "评测时可以同时检查模型有没有理解发生过什么，以及回应是否适合这个人当下的需要。"
+            ],
+            "figure": {
+              "src": "./assets/research/personaemp-pipeline.png",
+              "source": "https://aclanthology.org/2026.findings-emnlp.2227/",
+              "wide": true,
+              "title": "PersonaEmp 从对话到共情问题的构建过程",
+              "caption": "用户画像有历史记忆作依据，提问则提供当下的求助情境。"
+            }
+          },
+          {
+            "label": "PereGRM · 个性化奖励",
+            "heading": "先确定什么算帮上忙，再给回复打分",
+            "paragraphs": [
+              "评审模型结合用户画像和当前情境生成评价准则，分别检查模型能否理解情绪、表达关心，以及对方收到这段话可能有什么感受。分项评价转成奖励，指导模型训练。",
+              "小林要求倾听时，是否允许小林慢慢说完很重要。换成模拟答辩时，问题能否切中最担心的地方就更重要。"
+            ],
+            "figure": {
+              "src": "./assets/research/peregrm-framework.png",
+              "source": "https://aclanthology.org/2026.findings-emnlp.2227/",
+              "wide": true,
+              "title": "从个人经历生成评价准则和训练奖励",
+              "caption": "图中的示例展示了同一套评价框架怎样适配具体用户。"
+            }
+          }
+        ]
       },
       {
-        "name": "实验与贡献",
-        "html": "<section class=\"research-unit research-unit-wide\"><div class=\"research-copy\"><p class=\"section-label\">未见用户类型 · OOD</p><h3>同时检查用户泛化与不同 Judge 下的表现</h3><p>下图依据论文 Table 1 重绘，使用 Qwen3-8B 基座与 OOD 划分。两个面板分别由 Qwen3 与 DeepSeek Judge 评价，均为 1–5 分，越高越好。</p></div><figure class=\"research-figure \"><button class=\"figure-open\" data-figure=\"./assets/research/peregrm-ood.png\" data-figure-title=\"不同方法在 OOD 用户上的共情表现\" data-figure-caption=\"依据论文 Table 1 重绘；@8 表示聚合八轮动态评价。\" data-figure-source=\"https://aclanthology.org/2026.findings-emnlp.2227/\" aria-label=\"放大查看：不同方法在 OOD 用户上的共情表现\" aria-haspopup=\"dialog\"><img src=\"./assets/research/peregrm-ood.png\" alt=\"不同方法在 OOD 用户上的共情表现\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>不同方法在 OOD 用户上的共情表现</b><span>依据论文 Table 1 重绘；@8 表示聚合八轮动态评价。</span><a href=\"https://aclanthology.org/2026.findings-emnlp.2227/\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section><section class=\"research-unit\"><div class=\"research-copy\"><p class=\"section-label\">方法分析</p><h3>共情框架和动态准则，是否都有帮助？</h3><p>左图比较是否使用共情评价框架；右图比较不同评价采样数 K 与固定准则。它们分别检验评价结构与动态评价的贡献。</p></div><figure class=\"research-figure \"><button class=\"figure-open\" data-figure=\"./assets/research/peregrm-analysis.png\" data-figure-title=\"共情评价框架与动态准则的分析\" data-figure-caption=\"论文 Figure 4；Judge 分数不等同于真实用户满意度。\" data-figure-source=\"https://aclanthology.org/2026.findings-emnlp.2227/\" aria-label=\"放大查看：共情评价框架与动态准则的分析\" aria-haspopup=\"dialog\"><img src=\"./assets/research/peregrm-analysis.png\" alt=\"共情评价框架与动态准则的分析\" loading=\"lazy\"><span class=\"figure-zoom-label\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5\"/><path d=\"m12 12 5 5M5.5 8h5M8 5.5v5\"/></svg>查看大图</span></button><figcaption><b>共情评价框架与动态准则的分析</b><span>论文 Figure 4；Judge 分数不等同于真实用户满意度。</span><a href=\"https://aclanthology.org/2026.findings-emnlp.2227/\" target=\"_blank\" rel=\"noopener noreferrer\">论文原文</a></figcaption></figure></section><div class=\"figure-note\"><b>我的贡献：</b>部分模型训练、论文写作与实验整理。作者与发表信息见 ACL Anthology。</div>"
+        "name": "实验结果",
+        "sections": [
+          {
+            "label": "未见过的用户类型",
+            "heading": "换一批用户，个性化奖励还有用吗？",
+            "paragraphs": [
+              "在未见用户类型的测试集上，以 Qwen3-8B 为基座，分别让 Qwen3 和 DeepSeek 评分。两位评审都给 PereGRM 比通用基座更高的平均分。",
+              "在五分制下，Qwen3 的评分从 3.64 提高到 4.34，DeepSeek 的评分从 2.82 提高到 3.32。两个评审的分值不同，变化方向一致。"
+            ],
+            "figure": {
+              "src": "./assets/research/peregrm-ood.png",
+              "source": "https://aclanthology.org/2026.findings-emnlp.2227/",
+              "wide": true,
+              "title": "不同方法对未见用户类型的适应表现",
+              "caption": "根据论文表 1 重绘。@8 表示汇总八次动态评价的结果。"
+            }
+          },
+          {
+            "label": "方法分析",
+            "heading": "评分时，哪些改动影响最大？",
+            "paragraphs": [
+              "左图显示，引入共情评价框架后，平均分从 4.17 提高到 4.34，表达维度的改善尤其明显。右图显示，汇总多次动态评价后，平均分达到 4.44。",
+              "这些分数来自模型评审。要了解真实用户是否感到被理解，还需要直接听取用户反馈。"
+            ],
+            "note": "我参与了部分模型训练、实验结果整理和论文撰写。",
+            "figure": {
+              "src": "./assets/research/peregrm-analysis.png",
+              "source": "https://aclanthology.org/2026.findings-emnlp.2227/",
+              "title": "共情评价框架和动态准则的作用",
+              "caption": "左图比较是否采用共情评价框架，右图比较固定准则和不同采样次数下的动态准则。"
+            }
+          }
+        ]
       }
     ]
   }

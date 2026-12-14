@@ -55,7 +55,16 @@
 .node-inspect svg, .source-pair svg { width:16px; height:16px }
 #source-text { color:#bd493e }
 .node-inspect:hover,.source-pair button:hover, .history:hover { text-decoration:underline; text-underline-offset:4px }
-.execution-steps, .project-link { display:flex; align-items:center; flex:none; border-top:1px solid #e5eaf3; border-radius:0 0 calc(var(--node-radius) - 1px) calc(var(--node-radius) - 1px); background:#f6f9fdbd; min-height:51px; padding:0 var(--pad); font-size:.82rem; line-height:1.45; color:#465972; font-weight:500 }
+.execution-steps, .research-question, .project-link { display:flex; align-items:center; flex:none; border-top:1px solid #e5eaf3; border-radius:0 0 calc(var(--node-radius) - 1px) calc(var(--node-radius) - 1px); background:#f6f9fdbd; min-height:51px; padding:0 var(--pad); font-size:.82rem; line-height:1.45; color:#465972; font-weight:500 }
+.card-base { flex:none }
+.research-question { gap:9px; text-align:left; width:100%; font-size:.86rem; color:#294578; background:#f3f7ff; font-weight:555 }
+.research-question strong { flex:none; font-weight:625; color:var(--blue-ink); letter-spacing:-.01em; padding-right:10px; border-right:1px solid #ccdbf8; line-height:1.1 }
+.research-question span { text-wrap:balance }
+.research-question svg { width:16px; height:16px; flex-shrink:0; color:var(--blue-ink) }
+.research-question svg:last-child { margin-left:auto; transition:transform .2s var(--ease) }
+.research-question:hover { color:var(--blue-ink); background:#eaf1ff }
+.research-question:hover svg:last-child { transform:translateX(2px) }
+[data-focus=developer] .research-question, [data-focus=overview] .execution-steps, [data-focus=user] .execution-steps { display:none }
 .execution-steps { list-style:none; justify-content:space-between }
 .execution-steps li { display:flex; gap:6px; align-items:center; white-space:nowrap }
 .execution-steps li:not(:last-child) { flex:1 }
@@ -75,6 +84,8 @@
   .source-pair { gap:9px }
   .node-text { gap:11px }
   .execution-steps { font-size:.78rem }
+  .research-question { font-size:.81rem; gap:7px }
+  .research-question strong { padding-right:7px }
   .object { width:39% }
   .project-link span { display:none }
   .research-summary { gap:6px; font-size:.845rem }
@@ -112,7 +123,7 @@
 .message-row.user .message { text-wrap:pretty; max-width:min(88%,20.5em); border-radius:15px 15px 4px 15px; background:linear-gradient(130deg,#27364e,#1a283e 83%); color:white; padding:11px 15px; box-shadow:0 3px 6px #1524370b }
 .message-row.user:nth-child(3) .message { max-width:min(94%,17.5em) }
 [data-scenario=work] .message-row.user:nth-child(3) .message { max-width:min(94%,15.1em) }
-.message-row.agent .message { max-width:calc(100% - 48px); padding:4px 3px 4px 0; color:#222f43 }
+.message-row.agent .message { text-wrap:pretty; max-width:calc(100% - 48px); padding:4px 3px 4px 0; color:#222f43 }
 .speaker { margin-top:4px; flex:none }
 .speaker svg { width:23px; height:23px }
 .evidence { display:inline; text-align:inherit; color:inherit; font:inherit; cursor:pointer; text-decoration:underline; text-decoration-color:#adcaffbe; text-decoration-thickness:1px; text-underline-offset:4px }
@@ -121,7 +132,7 @@
 .chat-result { flex:none }
 .chat-artifact { text-align:left; gap:12px; padding:12px 14px; width:100%; border:1px solid #d5dfef; background:#ffffffcc; border-radius:12px; color:var(--blue-ink); box-shadow:0 2px 4px #23345004 }
 .chat-artifact>span { display:flex; flex-direction:column; gap:4px; min-width:0 }
-.chat-artifact strong { color:#233756; font-size:.875rem; line-height:1.4; font-weight:600 }
+.chat-artifact strong { text-wrap:balance; color:#233756; font-size:.875rem; line-height:1.4; font-weight:600 }
 .chat-artifact>span span { text-wrap:balance; font-size:.825rem; color:#54657e; line-height:1.5 }
 .chat-artifact>svg:first-child { align-self:flex-start; margin-top:1px }
 .chat-artifact>svg:last-child { width:17px; margin-left:auto; color:#7388a5 }
@@ -197,7 +208,7 @@
 .compact .card-top { padding-top:15px }
 .compact .node-text { gap:10px }
 .compact .node-copy { font-size:.91rem; line-height:1.58 }
-.compact .execution-steps, .compact .project-link { min-height:45px }
+.compact .execution-steps, .compact .research-question, .compact .project-link { min-height:45px }
 .compact .research-summary { gap:6px; padding-block:8px; font-size:.85rem }
 .compact .research-summary h3 { font-size:.94rem }
 .compact .chat-header { min-height:59px }
@@ -214,6 +225,11 @@
   .presentation .stage { height:min(690px,calc(var(--slide-height) - 284px)) }
   .message { font-size:1rem }
   .node-copy { font-size:1rem }
+}
+@media(min-width:761px) and (max-width:999px) {
+  .pipeline-title h1 { font-size:1.55rem }
+  .pipeline-title p { font-size:.84rem }
+  .overview-bar { min-height:125px; height:auto; padding-block:14px }
 }
 @media(max-width:999px) {
   .presentation-canvas { --pad:18px; --foot-height:70px }
@@ -282,5 +298,8 @@
   .chat-header { gap:6px }
   .signal-heading h2 { font-size:.94rem }
   .message-row.user .message { max-width:95% }
+  .research-question { padding-block:6px }
+  .pipeline-title h1 { font-size:1.35rem }
+  .chat-artifact strong { font-size:.8rem }
   .object { width:36% }
 }
