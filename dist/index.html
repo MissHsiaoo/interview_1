@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f8fc">
-  <meta name="description" content="小林明早又要汇报工期。看 CoWork 怎样从一次追问中识别偏好、找回经历、改好草稿，听懂小林的担心。">
+  <meta name="description" content="六点半散会，七点开演。看 CoWork 如何记住女儿候场时的期待，帮小林协调项目评审，又把家事留在私聊里。">
   <title>CoWork 的个性化记忆研究 · Building Personalized Collaborative Agents</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23fff' stroke='%23171717' stroke-width='2' d='M1 1h38v38H1z'/%3E%3Cpath fill='%23b74639' d='M2 2h13v20H2z'/%3E%3Cpath fill='%2324539a' d='M17 24h21v14H17z'/%3E%3Cpath stroke='%23171717' stroke-width='2' d='M16 1v38M1 23h38'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=report-story-1">
-  <link rel="stylesheet" href="./presentation.css?v=report-story-1">
-  <link rel="stylesheet" href="./research-figures.css?v=report-story-1">
-  <link rel="stylesheet" href="./refinements.css?v=report-story-1">
-  <script src="./content.js?v=report-story-1" defer></script>
-  <script src="./evidence.js?v=report-story-1" defer></script>
-  <script src="./projects.js?v=report-story-1" defer></script>
-  <script src="./app.js?v=report-story-1" defer></script>
-  <script src="./presentation.js?v=report-story-1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=second-row-1">
+  <link rel="stylesheet" href="./presentation.css?v=second-row-1">
+  <link rel="stylesheet" href="./research-figures.css?v=second-row-1">
+  <link rel="stylesheet" href="./refinements.css?v=second-row-1">
+  <script src="./content.js?v=second-row-1" defer></script>
+  <script src="./evidence.js?v=second-row-1" defer></script>
+  <script src="./projects.js?v=second-row-1" defer></script>
+  <script src="./app.js?v=second-row-1" defer></script>
+  <script src="./presentation.js?v=second-row-1" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -67,8 +67,8 @@
       <main class="shell">
         <section class="overview-bar" aria-label="工作流与模块视角">
           <div class="pipeline-title">
-            <h1 id="page-title">“三周上线”能写进汇报吗？</h1>
-            <p id="scene-line">上次，团队把小林估的工期当成了承诺。领导追问“怎么算的”，小林没答上来。明早又要汇报了。</p>
+            <h1 id="page-title">六点半散会，七点开演，来得及吗？</h1>
+            <p id="scene-line">明晚，小林要在项目评审会上讲方案，也答应去看女儿的演出。从公司到剧场只要 20 分钟。</p>
           </div>
           <div class="global-perspectives" role="group" aria-label="统一切换四个模块的视角">
             <button data-all-mode="industry" aria-pressed="true"><svg aria-hidden="true"><use href="#workflow"/></svg>工程实现</button>
@@ -80,10 +80,10 @@
           <section class="conversation" id="conversation" aria-label="CoWork 示例对话">
             <header class="chat-header">
               <div class="chat-identity"><svg class="agent-mark" aria-hidden="true"><use href="#agent"/></svg><h2>CoWork</h2><span>小林的对话</span></div>
-              <button class="history" data-detail="history" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#clock"/></svg>上次会后</button>
+              <button class="history" data-detail="history" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#clock"/></svg>上次聊天</button>
             </header>
             <div class="scenario-tabs" role="tablist" aria-label="切换对话场景">
-              <button role="tab" aria-selected="true" aria-controls="chat-body" id="tab-work" data-scenario="work"><svg aria-hidden="true"><use href="#briefcase"/></svg>帮我改稿</button>
+              <button role="tab" aria-selected="true" aria-controls="chat-body" id="tab-work" data-scenario="work"><svg aria-hidden="true"><use href="#briefcase"/></svg>帮我协调</button>
               <button role="tab" aria-selected="false" aria-controls="chat-body" id="tab-support" data-scenario="support" tabindex="-1"><svg aria-hidden="true"><use href="#heart"/></svg>听我说说</button>
             </div>
             <div id="chat-body" class="chat-body" role="tabpanel" aria-labelledby="tab-work"></div>
@@ -91,7 +91,7 @@
           </section>
           <section class="developer-memory" id="developer-memory" aria-label="当前对话与跨会话记忆库" aria-hidden="true" inert>
             <div class="conversation-signal" id="conversation-signal">
-              <div class="signal-heading"><h2>小林说</h2><div class="memory-scenarios" role="group" aria-label="记忆流转的对话场景"><button data-memory-scenario="work" aria-pressed="true">帮我改稿</button><button data-memory-scenario="support" aria-pressed="false">听我说说</button></div></div>
+              <div class="signal-heading"><h2>小林说</h2><div class="memory-scenarios" role="group" aria-label="记忆流转的对话场景"><button data-memory-scenario="work" aria-pressed="true">帮我协调</button><button data-memory-scenario="support" aria-pressed="false">听我说说</button></div></div>
               <p id="memory-query"></p>
             </div>
             <section class="memory-library" id="memory-library" aria-labelledby="memory-library-title">
@@ -106,7 +106,7 @@
           </section>
         </div>
         <footer class="flow-bar">
-          <div class="legend"><span><i class="key-app"></i>文档与日历</span><span><i class="key-chat"></i>对话里的经历和偏好</span></div>
+          <div class="legend"><span><i class="key-app"></i>日历、地图与工作群</span><span><i class="key-chat"></i>私聊里的经历和心愿</span></div>
           <div class="playback">
             <button id="replay" title="重播信息流" aria-label="重播信息流"><svg aria-hidden="true"><use href="#restart"/></svg></button>
             <button id="motion-toggle" aria-label="暂停信息流动画"><svg aria-hidden="true"><use href="#pause"/></svg><span>暂停流动</span></button>

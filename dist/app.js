@@ -146,6 +146,9 @@ function renderScenario() {
     const el = $('#' + card.id);
     const copy = card[state.scenario];
     $('.node-copy', el).textContent = copy.copy;
+    $$('.execution-steps li', el).forEach((item, i) => {
+      item.textContent = (copy.steps || card.steps)[i];
+    });
     const inspect = $('.node-inspect', el);
     if (inspect) {
       inspect.dataset.detail = copy.detail;
@@ -179,7 +182,7 @@ $('#project-index').addEventListener('click', () => openDetail('projects'));
 function detailMarkup(key) {
   if (key === 'projects') {
     return `<p class="detail-eyebrow">CoWork · 个性化记忆</p>
-      <h2 class="detail-title" id="detail-title">一场汇报里的四个研究问题</h2>
+      <h2 class="detail-title" id="detail-title">从评审会到剧场的四个研究问题</h2>
       <div class="project-directory">${cards.map(card => `
         <button data-project="${card.project}" aria-haspopup="dialog">
           <img src="./assets/flow-${card.id}.svg" width="76" height="64" alt="">
@@ -222,7 +225,7 @@ function researchSection({label, heading, paragraphs, figure, stats, compare, no
     `<div><strong>${escapeHTML(value)}</strong><span>${escapeHTML(caption)}</span></div>`).join('')}</div>` : '';
   const comparison = compare ? `<div class="empathy-selector" role="group" aria-label="切换小林现在想要的帮助">
     <button data-empathy-choice="listen" aria-pressed="true">想说一会儿</button>
-    <button data-empathy-choice="practice" aria-pressed="false">想练一遍</button>
+    <button data-empathy-choice="reply" aria-pressed="false">想回她一句</button>
     </div><div id="empathy-example" class="empathy-example" aria-live="polite"></div>` : '';
   return `<section class="research-unit${wide ? ' research-unit-wide' : ''}">
     <div class="research-copy">
