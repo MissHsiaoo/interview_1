@@ -1,13 +1,13 @@
 'use strict';
 window.COWORK = {
   scenarios: {
-    work: {subtitle:'一页草稿，先给你看', messages:[
+    work: {messages:[
       ['user','明早要汇报，上次讲了一堆背景，领导最后还是问“所以你建议怎么做”。这次也要把“My recommendation”加上。','上次讲了一堆背景，领导最后还是问“所以你建议怎么做”','extract'],
       ['agent','好的，那把你的建议也放入文本内容。'],
       ['user','会前还得带新人，别整太多，一页就够。先给我看看。','会前还得带新人，别整太多，一页就够','extract'],
       ['agent','一页草稿好了。有个数正文里写得挺肯定，但原批注标的是“初估”。我在旁边加了“待核验”，批注也附上了。你看过再往外发。','我在旁边加了“待核验”','task']
     ]},
-    support:{subtitle:'稿子先放着，我听着',messages:[
+    support:{messages:[
       ['user','文档开了一下午，一个字都不想动。我是不是就不适合做汇报。'],
       ['agent','是材料里还有地方拿不准，还是一想到明天又可能被当场问住，就没法继续了？','一想到明天又可能被当场问住','history'],
       ['user','后面那个。上次脑子直接空白了。别再给我列待办了。','别再给我列待办了','empathy'],
@@ -15,87 +15,57 @@ window.COWORK = {
     ]}
   },
   cards: [
-    {id:'extract',number:'01',title:'记忆抽取',english:'READ BETWEEN THE LINES',question:'用户反复打开同一页文档——是在核对数字，还是在纠结上次被问住的事？',blue:'行为日志：反复打开同一页',rose:'对话日志：汇报附上自己的建议，语境一起记',project:'alps',projectName:'AlpsBench',industry:{title:'从行为画像，到对话记忆',paragraphs:[
-      '搜广推靠点击和浏览等用户行为推断意图，构建意图识别与记忆标签机制，为个性化服务提供依据。',
-      '在这个 CoWork 场景里，关键线索还来自用户的对话。如何抽取这些记忆，并与应用事实、行为线索互补，成为回答中的核心问题。'
-    ]},academic:{title:'藏在话里的协作偏好',paragraphs:[
-      '用户很少直接说“领导希望下属汇报时同步给出自己的建议”。他说的是“讲了半天背景，他还是问我建议怎么做”。',
-      'AlpsBench 从真实对话里挖掘这种藏在话里的信号，经过人工核验，形成系统可以使用的记忆。',
-      '这次能留下来的是“这位领导希望下属汇报时同步给出自己的建议”。而“给我一页就好”得跟“明早还得带新人”放在一起：它是有语境的当前约束，不能直接升级成长期排版偏好。'
-    ]}},
-    {id:'retrieve',number:'02',title:'记忆召回',english:'RECALL WHAT CHANGES THE DECISION',question:'搜“准备汇报”，上期汇报稿排第一。但真正会改变草稿的，可能是一段用词并不相近的旧对话。',blue:'语义相关：上期汇报稿、会议纪要',rose:'逻辑关键：别把粗估说成承诺',project:'root',projectName:'RootMem / IMLogic',industry:{title:'工程化 RAG 的检索边界',paragraphs:[
-      '常规 RAG memory system 在用户有权访问的材料里检索、过滤、重排。搜“准备汇报”，上一期的稿子和会议纪要排在最前面，很正常。',
-      '但那句“排期只是粗估”的旧话，不一定能靠语义相似度排到前面。偏偏就是这段经历，会改变草稿里某个数字的表达。',
-      '工程化 RAG 可以结合关键词、语义和重排；难点仍在于，主题相关不等于对当前决定真正重要。'
-    ]},academic:{title:'把经历，组织成有证据的规则',paragraphs:[
-      'RootMem 把历史里的具体经历提炼为带原文证据的根记忆。这个场景可形成的候选规则是：“对外表达估计时，把不确定性讲清楚。”它需要保留来源与适用范围。',
-      'RootMem 负责构建并按需激活这些记忆，再与语义检索结果一起使用。IMLogic 则评测：在主题相近的干扰信息中，系统能否选中并用好真正改变决定的那条记忆。'
-    ]}},
-    {id:'task',number:'03',title:'任务回复',english:'USE MEMORY WITH BOUNDARIES',question:'批注写着“初估”，正文写着“预计三周”。草稿交出去的时候，这个矛盾还在吗？',blue:'文档事实：初估与确定表达不一致',rose:'记忆落点：标明待核验，保留私密经历',project:'xiaoyi',projectName:'小艺 · 记忆使用与后训练',industry:{title:'Harness 交付回复，也处理失败',paragraphs:[
-      'CoWork 的执行框架先把“帮我准备汇报”识别为文档任务，再把正文、批注、权限信息和相关记忆组装成模型上下文。',
-      '过程里有容错：批注没读到可以重试；中断后按 checkpoint 恢复已保存的任务状态；模型异常时，在兼容工具 schema 与预算内切换备用模型；对外分享等用户确认。',
-      '但流程跑通并不保证记忆用对。无关记忆也可能进入上下文；有用证据到达模型之后，回复质量仍取决于模型怎样取舍和表达。'
-    ]},academic:{title:'证据到了眼前，模型到底怎么用？',label:'我的工作',paragraphs:[
-      '华为 · 小艺记忆功能研发实习生。协助研发长期交互中的记忆与调用能力，为个性化服务提供支持。',
-      '在这个场景里，“用对了”是数字旁边写着“待核验”。用户上次被追问的经历没跑进草稿，只留在私人对话里。该到文档的到文档，该留在对话的留在对话。',
-      '我参与构建评测与奖励体系，考察任务质量、记忆使用、情商表现与个性化克制。GRPO 依据多目标综合奖励优化整体质量；选择性 OPSD 从同题候选中筛选参考，由 Critic 定位无关引用或过度披露片段，只在选中词元提供纠正信号。'
-    ]}},
-    {id:'empathy',number:'04',title:'个性化共情',english:'SUPPORT THE PERSON IN THIS MOMENT',question:'他说“我是不是根本做不好汇报”。有人想被安慰，也有人更希望直接解决问题。此刻的他，需要哪一种？',blue:'同一件事：明早要汇报',rose:'当前边界：“别再给我列待办了”',project:'peregrm',projectName:'PereGRM · 个性化共情',industry:{title:'认出情绪之后，还要选对回应',paragraphs:[
-      '基座模型看到“我是不是根本做不好”，能认出自我怀疑，也能给安慰。有了历史记忆，第一句话可以更准：他卡住的，可能不是材料不行，而是怕明天又被问住。',
-      'CoWork 把这个猜测说成一个问题，给用户纠正的空间。用户说“我不想听待办”，后面怎么走就由这句话定，不由系统替他安排。'
-    ]},academic:{title:'“体贴”没有统一标准',label:'我的研究',paragraphs:[
-      '都是汇报前焦虑，有人想马上模拟一遍被追问的场景，有人只想把上次那一刻讲出来。有些人被安慰时感到慰藉，有些人会觉得问题没有解决。',
-      'PereGRM 根据用户画像动态生成具体的回应准则，再用细粒度奖励优化模型，让共情策略贴合这个人的经历与需要。',
-      '在这个例子里，好的回应问到了压力来源，也在用户说“别再给我列待办”时及时停下。我参与了部分模型训练、论文撰写与实验结果整理。'
-    ]}}
+    {
+      id:'extract', title:'记忆抽取', kind:'Extraction', project:'alps', projectName:'AlpsBench',
+      steps:['多源采集','意图识别','结构化入库'],
+      work:'结合日历与对话，区分领导的汇报偏好和这次的篇幅要求。',
+      support:'把上次汇报的经历与今天的情绪分开，保留当下的明确要求。',
+      detail:'extract', action:'候选记忆',
+      question:'“一页就够”是偏好，还是临时要求？',
+      supportQuestion:'“别列待办”这句话，应该记多久？',
+      method:'AlpsBench 从真实对话中标注隐式记忆，核验原文依据、适用对象和语境。',
+      example:'领导希望听到建议，页数限制只对本次有效。',
+      supportExample:'保留用户此刻的意愿，避免推断他一向排斥建议。',
+      category:'隐式记忆抽取评测'
+    },
+    {
+      id:'retrieve', title:'记忆召回', kind:'Retrieval', project:'root', projectName:'RootMem / IMLogic',
+      steps:['权限过滤','RAG 检索','重排与缓存'],
+      work:'把上次被追问的经历和文档里的批注一起放进模型上下文。',
+      support:'从历史对话中找回上次被追问的经历，让模型理解这次顾虑的来由。',
+      detail:'history', action:'查看召回依据',
+      question:'找到了旧稿，怎么却漏了那次追问？',
+      supportQuestion:'没提到那次汇报，能找回焦虑的来由吗？',
+      method:'RootMem 将经历提炼为有出处的规则。IMLogic 检验模型能否排除语义干扰，找出关键约束。',
+      example:'在有限的检索时间里，找回会影响决策的经历。',
+      supportExample:'“脑子空白”关联到那次追问，提醒模型先确认。',
+      category:'逻辑检索与评测'
+    },
+    {
+      id:'task', title:'任务回复', kind:'Task response', project:'xiaoyi', projectName:'华为小艺 · 记忆使用',
+      steps:['组装上下文','调用工具','核验与交付'],
+      work:'草稿写明个人建议，初估数字标注“待核验”，分享前请用户确认。',
+      support:'保留草稿和任务进度，等用户愿意继续时，再从上次停下的地方接着写。',
+      detail:'task', action:'查看执行过程',
+      question:'哪些记忆该用，哪些不该写进草稿？',
+      supportQuestion:'任务暂停后，哪些信息还用得上？',
+      method:'小艺项目结合多目标奖励、GRPO 和 OPSD，训练模型选择相关记忆，减少误用和过度个性化。',
+      example:'草稿标出“待核验”，把私人经历留在对话里。',
+      supportExample:'保留草稿进度。用户愿意继续时，再接着写。',
+      category:'多目标后训练'
+    },
+    {
+      id:'empathy', title:'个性化共情', kind:'Personalized empathy', project:'peregrm', projectName:'PereGRM',
+      steps:['识别情绪','匹配策略','调整语气'],
+      work:'用户想先看草稿。帮他把建议写清楚，把上次的尴尬留在私人对话里。',
+      support:'听到“别再给我列待办了”，暂停任务，先听用户说说上次被问住的感受。',
+      detail:'empathy', action:'查看回应依据',
+      question:'有过尴尬的经历，就需要安慰吗？',
+      supportQuestion:'面对汇报前的焦虑，该倾听还是陪练？',
+      method:'PereGRM 根据用户画像生成评价准则，用细粒度奖励训练模型选择合适的共情策略。',
+      example:'用户想先看草稿，帮他处理好细节更合适。',
+      supportExample:'用户说不想听待办，就先停下，听他说。',
+      category:'个性化奖励建模'
+    }
   ]
-};
-
-// The overview presents each module as a typed input / processing / output node.
-window.COWORK.flows = {
-  extract: {kind:'Extraction',input:[['blue','应用侧用户信息','例：应用画像、文档与日程记录'],['rose','用户对话与交互历史','例：间接表达的偏好、经历与需求']],operation:'识别事实与隐式偏好，绑定证据和适用范围',output:'结构化候选记忆集',memories:['领导偏好：附个人建议','本次材料限一页','会前带新人','数字待核验','外发前先确认'],note:'每条保留来源、时效与适用对象；推断待核验'},
-  retrieve: {kind:'Retrieval',input:[['blue','当前问题与任务状态','例：准备汇报，核对材料']],bank:['工作经历','协作偏好','任务约束','日程事实','情绪反馈'],operation:'权限与时效过滤，联合语义检索和逻辑匹配',output:'召回记忆注入模型上下文',context:['当前问题','召回记忆','工具证据'],note:'带来源的记忆与当前问题一起输入模型，参与回复'},
-  task: {kind:'Task harness',input:[['rose','含记忆的任务上下文','当前问题、召回记忆与工具证据'],['blue','工具能力与执行规则','工具 schema、访问权限与确认边界']],operation:'规划与工具调用，生成核验，中断后恢复',output:'任务结果与执行状态',example:'一页汇报草稿，数字标记待核验',note:'对外操作等待确认；失败后保留已提交状态'},
-  empathy: {kind:'Response policy',input:[['rose','用户画像与历史经历','例：上次汇报被问住后的感受'],['blue','当前表达与回应边界','例：“别再给我列待办了”']],operation:'结合记忆选择共情策略，校验当前意愿',output:'贴合当前需要的共情回应',example:'停止推动任务，先倾听和澄清',note:'历史帮助理解，当前表达决定回应方式'}
-};
-
-// Two professional perspectives on the same four nodes. The conversation is
-// the third, user-facing perspective and does not change when these are flipped.
-window.COWORK.lenses = {
- extract: {
-  steps: ['采集多源信号', '调用抽取接口', 'Schema 校验入库'],
-  bridge: '字段抽出来了，隐式偏好就读懂了吗？',
-  category: '抽取评测与数据',
-  question: '能提取字段，不等于读懂话外之意。',
-  method: 'AlpsBench 从真实对话标注隐式记忆，核验抽取是否保留原文证据、适用对象与语境。',
-  example: '“所以你建议怎么做” → 领导希望汇报时附上自己的建议。',
-  criterion: '区分隐式偏好与临时约束，避免无依据的画像推断。'
- },
- retrieve: {
-  steps: ['权限与时效过滤', 'Embedding 召回', '重排与缓存'],
-  bridge: '相似内容找到了，真正影响决定的呢？',
-  category: '逻辑检索方法与评测',
-  question: '语义相近，不等于逻辑上应该想起。',
-  method: 'RootMem 离线提炼规则与证据，在线按需激活；IMLogic 检验语义干扰下的逻辑召回。',
-  example: '“粗估被当成承诺” → 这次表达估计时，标明不确定性。',
-  criterion: '既看关键记忆能否召回，也关注在线推理的成本与延迟。'
- },
- task: {
-  steps: ['组装记忆上下文', '模型与工具执行', '核验并等待确认'],
-  bridge: '回复生成了，记忆是否用对、用多？',
-  category: '记忆使用的多目标后训练',
-  question: '把记忆塞进上下文，不等于模型会用。',
-  method: '小艺：构造误用与过度个性化评测，以多目标奖励、GRPO 和选择性 OPSD 优化记忆取舍。',
-  example: '数字标“待核验”；私人焦虑不写进对外草稿。',
-  criterion: '任务质量、记忆使用、情商表现与个性化克制共同评价。'
- },
- empathy: {
-  steps: ['识别当前情绪', '拼接画像与提示词', '基座模型生成'],
-  bridge: '能给安慰，是否适合这个人的此刻？',
-  category: '个性化共情与奖励建模',
-  question: '基模会安慰，不等于懂这个人要什么。',
-  method: 'PereGRM 按用户画像生成评价准则，以细粒度奖励优化共情策略，匹配经历与当前需要。',
-  example: '“别再列待办” → 先倾听；想演练时，再进入陪练。',
-  criterion: '评价是否适合这个用户，而不只是语气是否温柔。'
- }
 };
